@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/agelfer17/company-brain/main/site/og.png" alt="Company Brain: you build the product, Company Brain builds your agent's harness, following strict best practices instead of improvising one." width="960">
+<img src="https://raw.githubusercontent.com/agelfer17/COMPANY-BRAIN/main/site/og.png" alt="Company Brain: you build the product, Company Brain builds your agent's harness, following strict best practices instead of improvising one." width="960">
 
 # Company Brain
 
@@ -12,7 +12,7 @@
 [![downloads](https://img.shields.io/npm/dm/@irrever3nt/company-brain?color=F78C43&labelColor=05050C&label=downloads)](https://www.npmjs.com/package/@irrever3nt/company-brain)
 [![skills](https://img.shields.io/badge/skills-273-F78C43?labelColor=05050C)](#the-catalog)
 [![license](https://img.shields.io/badge/license-MIT-F78C43?labelColor=05050C)](LICENSE)
-[![stars](https://img.shields.io/github/stars/agelfer17/company-brain?color=F78C43&labelColor=05050C)](https://github.com/agelfer17/company-brain/stargazers)
+[![stars](https://img.shields.io/github/stars/agelfer17/COMPANY-BRAIN?color=F78C43&labelColor=05050C)](https://github.com/agelfer17/COMPANY-BRAIN/stargazers)
 
 Keep your project knowledge, skills and working rules together across the assistants you already use.
 Start with your goal. Review what Company Brain proposes to install. Accept the plan before it changes your project.
@@ -22,7 +22,7 @@ Start with your goal. Review what Company Brain proposes to install. Accept the 
 Give this URL to your agent and paste the request in the chat:
 
 ```text
-Read https://agelfer17.github.io/company-brain/ and set up Company Brain for this project.
+Read https://agelfer17.github.io/COMPANY-BRAIN/ and set up Company Brain for this project.
 Ask me the onboarding questions, show me the exact plan, and wait for my acceptance before writing.
 ```
 
@@ -83,7 +83,7 @@ and assistants, and prepares a plan you can inspect before applying it.
 
 ## See the plan before you install
 
-<img src="https://raw.githubusercontent.com/agelfer17/company-brain/main/site/meta-harness.png" alt="A project goal becomes an installation plan: components selected, deferred or excluded with reasons." width="960">
+<img src="https://raw.githubusercontent.com/agelfer17/COMPANY-BRAIN/main/site/meta-harness.png" alt="A project goal becomes an installation plan: components selected, deferred or excluded with reasons." width="960">
 
 Every component has a disposition:
 
@@ -113,7 +113,7 @@ remove the need to check the result.
 
 ## A day with Company Brain
 
-<img src="https://raw.githubusercontent.com/agelfer17/company-brain/main/site/lanes.svg" alt="The agent chooses a read-only answer, a focused change with evidence, or a specification-led workflow for coupled decisions." width="960">
+<img src="https://raw.githubusercontent.com/agelfer17/COMPANY-BRAIN/main/site/lanes.svg" alt="The agent chooses a read-only answer, a focused change with evidence, or a specification-led workflow for coupled decisions." width="960">
 
 1. **Describe the project.** Choose the assistants you use and how technical the conversation should be.
 2. **Review the setup.** See each proposed component and its reason, then accept the plan you want applied.
@@ -201,7 +201,7 @@ nothing. After applying, it verifies the result and prints `RSC_ONBOARDING_READY
 
 ### The knowledge model: `02-DOCS/` and `01-TOOLS/`
 
-<img src="https://raw.githubusercontent.com/agelfer17/company-brain/main/site/company-brain.svg" alt="The company brain as a 3D knowledge graph: loose material drifts in from the inbox and is absorbed into the wiki cluster, whose brightest hubs are its .base views; dim clusters are raw sources and the agent's own worklog; an amber cluster is gaps.md, what the wiki knows it is missing." width="960">
+<img src="https://raw.githubusercontent.com/agelfer17/COMPANY-BRAIN/main/site/company-brain.svg" alt="The company brain as a 3D knowledge graph: loose material drifts in from the inbox and is absorbed into the wiki cluster, whose brightest hubs are its .base views; dim clusters are raw sources and the agent's own worklog; an amber cluster is gaps.md, what the wiki knows it is missing." width="960">
 
 Anything you drop into `02-DOCS/inbox/` is ingested. The wiki consolidates it as plain markdown that
 every skill reads before acting, so the next session starts where the last one stopped. Raw sources
@@ -798,7 +798,7 @@ bash scripts/eval-lint.sh   # validate every skills/*/evals/cases.yaml
 
 `manifest.json` is generated, never edited by hand; CI fails if it is stale. The rubric every skill is
 held to is `scripts/skill-rubric.md`. Bug reports are welcome as GitHub issues. Release notes are in
-[GitHub Releases](https://github.com/agelfer17/company-brain/releases).
+[GitHub Releases](https://github.com/agelfer17/COMPANY-BRAIN/releases).
 
 ### Third-party skills
 

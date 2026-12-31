@@ -19,4 +19,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://agelfer17.github.io/company-brain/sitemap.xml
+Sitemap: https://agelfer17.github.io/COMPANY-BRAIN/sitemap.xml

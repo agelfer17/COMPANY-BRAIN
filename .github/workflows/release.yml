@@ -9,7 +9,7 @@ name: release
 #
 # npm trusts this file, from the `npm` environment (main only), through OIDC: there is no token to
 # store or renew. Set up once with
-#   npm trust github @irrever3nt/company-brain --file release.yml --repo agelfer17/company-brain --env npm --allow-publish
+#   npm trust github @irrever3nt/company-brain --file release.yml --repo agelfer17/COMPANY-BRAIN --env npm --allow-publish
 # and publish within two days: npm drops a trust that has never published. Then remove it and repeat.
 # Renaming this file or that environment breaks publishing until npm is told. Needs main to allow
 # the GITHUB_TOKEN to push (no protection rule blocking Actions, or use a PAT).

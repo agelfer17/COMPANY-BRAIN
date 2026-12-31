@@ -6,7 +6,7 @@
 > follows strict best practices instead of improvising a Frankenstein harness from duplicated
 > skills, premature hooks and unnecessary MCPs.
 
-Machine-readable skill catalog: [catalog.json](https://agelfer17.github.io/company-brain/catalog.json)
+Machine-readable skill catalog: [catalog.json](https://agelfer17.github.io/COMPANY-BRAIN/catalog.json)
 
 Standards such as Agent Skills, MCP and AGENTS.md define individual pieces. Company Brain supplies the
 integrated method: analyze the project root, ask the user, show selected/deferred/excluded choices,
@@ -65,11 +65,11 @@ Canonical non-interactive preview:
 ## Key links
 
 - [npm package](https://www.npmjs.com/package/@irrever3nt/company-brain): install with npx @irrever3nt/company-brain@latest onboard
-- [README](https://github.com/agelfer17/company-brain): full documentation and reference
-- [Website, English](https://agelfer17.github.io/company-brain/): overview, agent instructions and FAQ
-- [Website, Español](https://agelfer17.github.io/company-brain/es/): la misma página en español
-- [Skill catalog (JSON)](https://agelfer17.github.io/company-brain/catalog.json): every skill id grouped by domain
-- [Releases](https://github.com/agelfer17/company-brain/releases): changelog
+- [README](https://github.com/agelfer17/COMPANY-BRAIN): full documentation and reference
+- [Website, English](https://agelfer17.github.io/COMPANY-BRAIN/): overview, agent instructions and FAQ
+- [Website, Español](https://agelfer17.github.io/COMPANY-BRAIN/es/): la misma página en español
+- [Skill catalog (JSON)](https://agelfer17.github.io/COMPANY-BRAIN/catalog.json): every skill id grouped by domain
+- [Releases](https://github.com/agelfer17/COMPANY-BRAIN/releases): changelog
 - [Agent Skills specification](https://agentskills.io/specification): the open format the skills follow
 
 ## Facts
