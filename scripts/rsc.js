@@ -11,7 +11,7 @@ import {
   effectiveAgentModel, writeAgentsDetailed, readDeveloperTier, AGENT_MODEL_INHERIT, AGENT_TARGET_IDS,
 } from '../targets/agents.js';
 import { doctor, doctorCauses, doctorNotes } from './doctor.js';
-import { ask, say, select, pickFrom, banner, confirm, isInteractive, humanAtTerminal, setPlainOutput, agentChoices } from './lib/ui.js';
+import { ask, say, select, pickFrom, banner, confirm, isInteractive, humanAtTerminal, setPlainOutput, setSpanish, agentChoices } from './lib/ui.js';
 import { emojiOff } from '../targets/emoji-policy.mjs';
 import { refreshRegistry, registryStatus } from './lib/registry.js';
 import { audit, writeAuditReport, recordAuditBaseline } from './audit.js';
@@ -29,6 +29,7 @@ import {
   buildOnboardingPlan, decodeGoal, encodeGoal, identifyPlan, recommendDeferredComponents,
 } from './lib/onboarding.js';
 import { ONBOARDING_REQUIRED_HINT, commitHarnessCommand, constitutionPendingLine, harnessCommitCommand, nextStepLines, planAgentLines, summarizePaths } from './lib/onboarding-text.js';
+import { ACCEPT_ES, askInSpanish, doneInSpanish, enterFolder, planInSpanish, prefersSpanish } from './lib/onboarding-es.js';
 import { applyAcceptedOnboarding, verifyOnboarding, ensureHarnessSkeleton, harnessReadiness } from './lib/onboarding-apply.js';
 import { BRAIN_HELP, connectReport, runBrain, signIn } from './lib/brain-command.js';
 import { connect } from './lib/brain-connect.js';
@@ -265,8 +266,19 @@ function renderPlan(plan, planId) {
 }
 
 async function runOnboarding(targets) {
+  // Before reading the answers: they inherit what the folder already decided, and this can change folder.
+  const spanish = humanAtTerminal() && !flag('accept-plan') && prefersSpanish();
+  const asking = spanish && missingOnboardingFields(onboardingInput(targets)).length > 0;
+  setSpanish(spanish);
+  if (asking) {
+    await banner(loadManifest().counts.skills);
+    enterFolder(say);
+    if (hasDeclaredHarness()) return void say('Company Brain ya está instalado en esta carpeta. Abre tu asistente en ella y empieza.');
+  }
   const raw = onboardingInput(targets);
-  if (isInteractive() && missingOnboardingFields(raw).length) {
+  if (asking) {
+    if (!await askInSpanish(raw, { say, ask, select, selectAgents })) return void say('Cancelado. No he tocado nada.');
+  } else if (isInteractive() && missingOnboardingFields(raw).length) {
     await banner(loadManifest().counts.skills);
     say('Before rsc writes anything, it will learn how to help and show the exact harness plan.');
     // One question about the person, not two: the register. `--technical-level mixed` is still
@@ -337,7 +349,17 @@ async function runOnboarding(targets) {
   if (replacesUserSkills.length) plan.replacesUserSkills = replacesUserSkills;
   const planId = identifyPlan(plan);
   const accepted = flag('accept-plan');
-  if (!accepted) {
+  const labels = plan.policy.targets.map((id) => TARGETS.find((t) => t.id === id)?.label || id);
+  if (!accepted && spanish) {
+    for (const line of planInSpanish(plan, { folder: process.cwd(), labels })) say(line);
+    let answer = await select('¿Lo instalo?', ACCEPT_ES);
+    if (answer === 'details') {
+      renderPlan(plan, planId);
+      answer = await select('¿Lo instalo?', ACCEPT_ES.filter((o) => o.key !== 'details'));
+    }
+    if (answer !== 'yes') return void say('Cancelado. No he instalado nada.');
+    say('Instalando…');
+  } else if (!accepted) {
     renderPlan(plan, planId);
     if (!isInteractive()) return;
     if (!(await confirm('Accept this exact harness plan?'))) return void say('Cancelled — nothing was touched.');
@@ -378,7 +400,9 @@ async function runOnboarding(targets) {
     const kept = whereKept({ cwd: process.cwd(), relPath: path });
     if (kept) say(`Your previous ${path} is kept in ${kept}`);
   }
-  emitHarnessReadiness(plan, planId);
+  if (spanish && harnessReadiness(process.cwd(), plan).ready) {
+    for (const line of doneInSpanish({ folder: process.cwd(), labels })) say(line);
+  } else emitHarnessReadiness(plan, planId);
   if (plan.record.knowledge === 'brain') await connectAfterOnboarding(plan.record);
 }
 
@@ -578,10 +602,10 @@ async function manualSelect() {
 // Ask which assistants to install into. The detected one starts ticked (F06, E2E 2026-12-19: it was
 // labelled but unticked, and Enter silently installing it was a guess the person could not see) —
 // the user still confirms the set, and can untick it.
-async function selectAgents() {
+async function selectAgents(title = 'Which assistants do you want to install for? (space to toggle, a = all)') {
   const detected = detectTarget();
   const items = agentChoices(TARGETS, detected);
-  const chosen = await pickFrom('Which assistants do you want to install for? (space to toggle, a = all)', items);
+  const chosen = await pickFrom(title, items);
   if (chosen === null) return null;          // esc → back to the main menu
   return chosen.length ? chosen : [detected];
 }

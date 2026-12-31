@@ -16,6 +16,10 @@ export async function ask(question) {
 let plainOutput = false;
 export const setPlainOutput = (on) => { plainOutput = Boolean(on); };
 
+// The key hints under each menu, in the language of the questions above them.
+let spanish = false;
+export const setSpanish = (on) => { spanish = Boolean(on); };
+
 // JSON is data: a program reads it, so what it says is never reworded.
 const isJson = (line) => { try { return typeof JSON.parse(line) === 'object'; } catch { return false; } };
 
@@ -197,7 +201,7 @@ function tuiSelect(question, options) {
     const paint = makePainter();
     const render = () => paint([
       C.bold(question),
-      C.dim(`  ${glyph().updown} move · enter select · esc back`),
+      C.dim(spanish ? `  ${glyph().updown} moverte · intro elegir · esc salir` : `  ${glyph().updown} move · enter select · esc back`),
       ...options.map((o, idx) =>
         idx === i ? `${C.accent(glyph().pointer)} ${C.accent(o.label)}` : `  ${o.label}`),
     ]);
@@ -216,7 +220,7 @@ function tuiSelect(question, options) {
 export function agentChoices(targets, detected) {
   return targets.map((t) => ({
     id: t.id,
-    label: `${t.label}  (${t.hint})${t.id === detected ? '   ⟵ detected here' : ''}`,
+    label: `${t.label}  (${t.hint})${t.id === detected ? `   ⟵ ${spanish ? 'detectado aquí' : 'detected here'}` : ''}`,
     ...(t.id === detected ? { selected: true } : {}),
   }));
 }
@@ -244,7 +248,7 @@ function tuiChecklist(title, items) {
       const more = items.length > VISIBLE ? C.dim(`  (${cur + 1}/${items.length})`) : '';
       paint([
         C.bold(title),
-        C.dim(`  ${glyph().updown} move · space toggle · a all · enter confirm · esc back`) + more,
+        C.dim(spanish ? `  ${glyph().updown} moverte · espacio marcar · intro confirmar · esc salir` : `  ${glyph().updown} move · space toggle · a all · enter confirm · esc back`) + more,
         ...rows,
       ]);
     };

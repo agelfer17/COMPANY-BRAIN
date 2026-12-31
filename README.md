@@ -146,6 +146,14 @@ website can defer ASDD, agents and code guards; an operations harness does not r
 because it lives in a repository. Deferred components record the evidence that would make Company Brain
 recommend them later, and `rsc reassess` reports it without installing anything.
 
+**En español.** With the system in Spanish, a person at a terminal gets a shorter path: plain-language
+questions, a plan in a few lines (the complete one is one key away) and the next step at the end. Run from
+the home folder, it creates `~/company-brain` and installs there, so nobody needs to know `cd`:
+
+```bash
+npx -y @irrever3nt/company-brain@latest
+```
+
 Everything stays **in the project**. The real skill files are written once to `.rsc/skills/<id>/`, and
 each assistant gets a symlink back to that shared base, so picking several duplicates nothing. Skills
 load progressively: only their description is paid for until a task needs them.

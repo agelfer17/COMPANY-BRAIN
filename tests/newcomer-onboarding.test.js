@@ -159,7 +159,7 @@ test('F09 · an agent environment counts as an agent even at a terminal', () => 
 const PTY = join(ROOT, 'tests', 'helpers', 'pty-run.py');
 const hasPython = spawnSync('python3', ['-c', 'import pty'], { encoding: 'utf8' }).status === 0;
 const inPty = (cwd, extraEnv) => {
-  const clean = { ...env, PTY_ANSWER_AT: 'Accept this exact harness plan', ...extraEnv };
+  const clean = { ...env, LC_ALL: 'en_US.UTF-8', PTY_ANSWER_AT: 'Accept this exact harness plan', ...extraEnv };
   for (const name of ['CLAUDECODE', 'CODEX_SANDBOX', 'GEMINI_CLI', 'CURSOR_AGENT', 'RSC_AGENT']) if (!(name in extraEnv)) delete clean[name];
   const out = spawnSync('python3', [PTY, process.execPath, CLI, ...ARGS], { cwd, encoding: 'utf8', env: clean, timeout: 90000 });
   return out.stdout.replace(/\x1b\[[0-9;?]*[a-zA-Z]/g, '').replace(/\r/g, '');
