@@ -83,7 +83,7 @@ test('the notice names the gates and stays one frame', () => {
   const text = composeDivergence(readManifest(root), evaluateHarness(root, readManifest(root)));
   assert.match(text, /gitmoji/);
   assert.match(text, /heavy/);
-  assert.match(text, /npx @ericrisco\/rsc@2\.0\.5 sync/);
+  assert.match(text, /npx @irrever3nt\/company-brain@2\.0\.5 sync/);
   const frames = text.split('\n').filter((l) => /^=+ ?(rsc)? ?=+$/.test(l.trim()));
   assert.equal(frames.length, 2, `one opening frame and one closing frame, got: ${frames.join(' | ')}`);
 });
@@ -103,7 +103,7 @@ test('a mounted harness offers explicit local decisions separately from skill sy
   for (const action of ['rsc main lock', 'rsc isolation off', 'rsc emoji off', 'rsc knowledge-sync off', '.rsc/.no-audit']) {
     assert.ok(text.includes(action), action);
   }
-  assert.doesNotMatch(text, /rsc(?:@[^ ]+)? sync/);
+  assert.doesNotMatch(text, /(?:rsc|company-brain)(?:@[^ ]+)? sync/);
   manifest.skills.push('asdd');
-  assert.match(notice(), /rsc sync/);
+  assert.match(notice(), /company-brain sync/);
 });

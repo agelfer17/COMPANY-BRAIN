@@ -1,9 +1,10 @@
 {
-  "name": "@ericrisco/rsc",
+  "name": "@irrever3nt/company-brain",
   "version": "5.1.6",
   "description": "A guided harness builder that turns your goal into a minimal, verified AI-agent setup using strict best practices.",
   "type": "module",
   "bin": {
+    "company-brain": "scripts/rsc.js",
     "rsc": "scripts/rsc.js",
     "rsc-install": "scripts/install-apply.js"
   },
@@ -57,14 +58,20 @@
     "ai"
   ],
   "license": "MIT",
-  "author": "Eric Risco",
-  "homepage": "https://github.com/ericrisco/rsc-harness#readme",
+  "author": "IRREVER3NT (https://irrever3nt.com)",
+  "contributors": [
+    {
+      "name": "Eric Risco",
+      "url": "https://github.com/ericrisco"
+    }
+  ],
+  "homepage": "https://github.com/agelfer17/company-brain#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ericrisco/rsc-harness.git"
+    "url": "git+https://github.com/agelfer17/company-brain.git"
   },
   "bugs": {
-    "url": "https://github.com/ericrisco/rsc-harness/issues"
+    "url": "https://github.com/agelfer17/company-brain/issues"
   },
   "publishConfig": {
     "access": "public"

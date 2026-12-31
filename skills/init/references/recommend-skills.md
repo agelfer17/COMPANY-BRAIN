@@ -1,7 +1,7 @@
 # Recommend Skills — the skill map, sample printouts & the "siempre 3 opciones" pattern
 
 Phase 3 detail. Map discovery to individual rsc skills, propose the exact
-`npx @ericrisco/rsc add` commands, and run the requirements-first 3-option decision pattern
+`npx @irrever3nt/company-brain add` commands, and run the requirements-first 3-option decision pattern
 for any significant choice. With a terminal, run them yourself after a one-word
 confirm; only without a shell, print them for the user to run.
 
@@ -27,11 +27,11 @@ usually does NOT want `fastapi`/`nextjs` unless they're also building software.
 
 ## What to print
 
-One `npx @ericrisco/rsc add` line per recommendation (or batch them on one line), each with
+One `npx @irrever3nt/company-brain add` line per recommendation (or batch them on one line), each with
 its *why* in the user's language and register.
 
 ```text
-npx @ericrisco/rsc add <skill> [<skill> ...]
+npx @irrever3nt/company-brain add <skill> [<skill> ...]
 ```
 
 ### Sample printout — software, full-stack web app with marketing
@@ -40,11 +40,11 @@ npx @ericrisco/rsc add <skill> [<skill> ...]
 Based on what you described (a web app with a backend, a Next.js UI, a landing
 page, and you want to ship it securely), I'll install these:
 
-npx @ericrisco/rsc add harness        # the control plane — scaffolds and governs the workspace
-npx @ericrisco/rsc add fastapi postgresdb   # the API and the database
-npx @ericrisco/rsc add nextjs design  # the web UI people see
-npx @ericrisco/rsc add marketing      # the words for your landing page
-npx @ericrisco/rsc add security-audit deployment   # ship it safely
+npx @irrever3nt/company-brain add harness        # the control plane — scaffolds and governs the workspace
+npx @irrever3nt/company-brain add fastapi postgresdb   # the API and the database
+npx @irrever3nt/company-brain add nextjs design  # the web UI people see
+npx @irrever3nt/company-brain add marketing      # the words for your landing page
+npx @irrever3nt/company-brain add security-audit deployment   # ship it safely
 
 Say yes and I'll install them, then build the project structure.
 ```
@@ -55,9 +55,9 @@ Say yes and I'll install them, then build the project structure.
 You're organizing how your agency runs — client emails, contracts, invoicing,
 and you want it all findable. That's a non-code harness; I'll install:
 
-npx @ericrisco/rsc add harness        # your 01-TOOLS (connections) + 02-DOCS (your second brain)
-npx @ericrisco/rsc add security-audit deployment   # connect email, payments, drive — and keep credentials safe
-npx @ericrisco/rsc add marketing      # for the proposals, decks and copy you send clients
+npx @irrever3nt/company-brain add harness        # your 01-TOOLS (connections) + 02-DOCS (your second brain)
+npx @irrever3nt/company-brain add security-audit deployment   # connect email, payments, drive — and keep credentials safe
+npx @irrever3nt/company-brain add marketing      # for the proposals, decks and copy you send clients
 
 Say yes and I'll install them, then set up the structure that holds it all.
 ```
@@ -67,10 +67,10 @@ Say yes and I'll install them, then set up the structure that holds it all.
 ```text
 You want an AI agent that answers questions over your own documents. I'll install:
 
-npx @ericrisco/rsc add harness            # the control plane
-npx @ericrisco/rsc add building-agents    # agent loops, tools, RAG
-npx @ericrisco/rsc add fastapi postgresdb # an API + database to serve it
-npx @ericrisco/rsc add security-audit deployment   # ship it safely
+npx @irrever3nt/company-brain add harness            # the control plane
+npx @irrever3nt/company-brain add building-agents    # agent loops, tools, RAG
+npx @irrever3nt/company-brain add fastapi postgresdb # an API + database to serve it
+npx @irrever3nt/company-brain add security-audit deployment   # ship it safely
 
 Say yes and I'll install them and set up the workspace.
 ```

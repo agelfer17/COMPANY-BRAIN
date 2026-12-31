@@ -25,7 +25,7 @@ export function installedCli({ env = process.env, platform = process.platform } 
 
 export function cliInstructions(text, local = installedCli()) {
   // Explicit versions (including @latest) are deliberate choices, never rewritten.
-  return local ? text.replace(/\bnpx[ \t]+(?:-y[ \t]+)?@ericrisco\/rsc(?=[ \t`\n]|$)/g, 'rsc') : text;
+  return local ? text.replace(/\bnpx[ \t]+(?:-y[ \t]+)?@irrever3nt\/company-brain(?=[ \t`\n]|$)/g, 'rsc') : text;
 }
 
 export function materializeCliInstructions(dir, local) {
@@ -36,7 +36,7 @@ export function materializeCliInstructions(dir, local) {
       const before = readFileSync(file, 'utf8');
       let after = cliInstructions(before, local);
       if (local && entry.name === 'SKILL.md' && /\nname: suggest\n/.test(before)) {
-        after += '\n**Installed CLI.** Use `rsc` for unversioned `npx @ericrisco/rsc` commands, including commands suggested by hooks. Explicit package versions stay pinned. If `rsc` disappears from PATH, run sync with the declared package version to refresh these instructions. This does not grant execution permissions.\n';
+        after += '\n**Installed CLI.** Use `rsc` for unversioned `npx @irrever3nt/company-brain` commands, including commands suggested by hooks. Explicit package versions stay pinned. If `rsc` disappears from PATH, run sync with the declared package version to refresh these instructions. This does not grant execution permissions.\n';
       }
       if (after !== before) writeFileSync(file, after);
     }

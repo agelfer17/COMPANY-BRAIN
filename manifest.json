@@ -4832,7 +4832,7 @@
     },
     {
       "id": "suggest",
-      "description": "Always-on. Use whenever the current user turn would clearly benefit from an rsc skill that is not yet installed — detect the gap during normal agent use, name the skill, and (with a one-word confirm) install it via `npx @ericrisco/rsc add <id>`. Triggers on capability intent in any language: building technology, creating content/assets, automating workflows, analyzing data, connecting tools, shipping/deploying, security, business ops, marketing, education, research, or company/documentation harness work.",
+      "description": "Always-on. Use whenever the current user turn would clearly benefit from an rsc skill that is not yet installed — detect the gap during normal agent use, name the skill, and (with a one-word confirm) install it via `npx @irrever3nt/company-brain add <id>`. Triggers on capability intent in any language: building technology, creating content/assets, automating workflows, analyzing data, connecting tools, shipping/deploying, security, business ops, marketing, education, research, or company/documentation harness work.",
       "tags": [
         "suggest",
         "detect",
@@ -5061,7 +5061,7 @@
     },
     {
       "id": "tidy",
-      "description": "Use when every repository in the workspace must end synced and clean: each one on its default branch, everything pushed, everything pulled, no leftover branches or worktrees. Covers the root repo and every nested repo (child projects). Fires on 'limpia el harness', 'actualiza todo', 'sincroniza todo', 'déjalo todo en main', 'sube y baja todo', 'tidy up the repos', 'sync everything'. NOT upgrading the rsc version (that is `npx @ericrisco/rsc upgrade`), NOT opening isolation for new work (that is `worktrees`), NOT landing one finished branch (that is `ship`).",
+      "description": "Use when every repository in the workspace must end synced and clean: each one on its default branch, everything pushed, everything pulled, no leftover branches or worktrees. Covers the root repo and every nested repo (child projects). Fires on 'limpia el harness', 'actualiza todo', 'sincroniza todo', 'déjalo todo en main', 'sube y baja todo', 'tidy up the repos', 'sync everything'. NOT upgrading the rsc version (that is `npx @irrever3nt/company-brain upgrade`), NOT opening isolation for new work (that is `worktrees`), NOT landing one finished branch (that is `ship`).",
       "tags": [
         "git",
         "sync",
@@ -6340,7 +6340,7 @@
       "id": "learn",
       "description": "Propose one local lesson; saving still requires individual explicit approval.",
       "kind": "memory",
-      "backing": "rsc memory learn"
+      "backing": "company-brain memory learn"
     },
     {
       "id": "machine-learning-build",
@@ -6418,7 +6418,7 @@
       "id": "resume-session",
       "description": "Read the bounded local continuation record for this branch and worktree.",
       "kind": "memory",
-      "backing": "rsc memory resume"
+      "backing": "company-brain memory resume"
     },
     {
       "id": "review",
@@ -6442,7 +6442,7 @@
       "id": "save-session",
       "description": "Force a local deterministic session checkpoint.",
       "kind": "memory",
-      "backing": "rsc memory save"
+      "backing": "company-brain memory save"
     },
     {
       "id": "security-audit",

@@ -1,6 +1,6 @@
 ---
 name: suggest
-description: "Always-on. Use whenever the current user turn would clearly benefit from an rsc skill that is not yet installed — detect the gap during normal agent use, name the skill, and (with a one-word confirm) install it via `npx @ericrisco/rsc add <id>`. Triggers on capability intent in any language: building technology, creating content/assets, automating workflows, analyzing data, connecting tools, shipping/deploying, security, business ops, marketing, education, research, or company/documentation harness work."
+description: "Always-on. Use whenever the current user turn would clearly benefit from an rsc skill that is not yet installed — detect the gap during normal agent use, name the skill, and (with a one-word confirm) install it via `npx @irrever3nt/company-brain add <id>`. Triggers on capability intent in any language: building technology, creating content/assets, automating workflows, analyzing data, connecting tools, shipping/deploying, security, business ops, marketing, education, research, or company/documentation harness work."
 tags: [suggest, detect, install, meta, always-on]
 recommends: []
 profiles: [minimal, core, full]
@@ -41,7 +41,7 @@ Judge the **meaning**, in any language. A bug fix restoring
 intended behaviour is `debug`. Autopilot consent covers a whole run — advance without re-asking.
 
 Lane's skill missing? Offer it (§2) first. ASDD recorded as deferred in `.rsc.json`? Run
-`npx @ericrisco/rsc@latest reassess`; silent on `RSC_REASSESSMENT_NO_CHANGE`, and on new evidence
+`npx @irrever3nt/company-brain@latest reassess`; silent on `RSC_REASSESSMENT_NO_CHANGE`, and on new evidence
 show the plan command — ASDD needs a newly accepted plan id, never added silently.
 
 ---
@@ -52,25 +52,25 @@ When the task needs a capability the user has **not installed** — building, cr
 analyzing, connecting, shipping, securing, selling, teaching, governing or documenting something —
 name it and offer it. This runs mid-conversation, not only at project start.
 
-1. `npx @ericrisco/rsc catalog --available` lists every not-installed skill as
+1. `npx @irrever3nt/company-brain catalog --available` lists every not-installed skill as
    `id  available  short description`.
 2. Pick the single best fit **by meaning**, the way you would match a request to a teammate's
    expertise, even when no keyword overlaps. If nothing fits, say so and move on: a
    tangential suggestion is worse than none.
 3. Ask once, plainly, in the person's language: "For this I would install `<id>`. Install it? (yes/no)".
-4. On yes, run `npx @ericrisco/rsc add <id>`, then continue the original task.
+4. On yes, run `npx @irrever3nt/company-brain add <id>`, then continue the original task.
 
 One suggestion at a time,
 and never to interrupt a flow with a nice-to-have. Never recommend something already installed
-(`npx @ericrisco/rsc list`).
+(`npx @irrever3nt/company-brain list`).
 
-`npx @ericrisco/rsc consult "<task>"` is a **lexical** hint only: it misses natural-language and
+`npx @irrever3nt/company-brain consult "<task>"` is a **lexical** hint only: it misses natural-language and
 non-English intent. Its silence never means "no skill exists"; the catalog plus your judgment decides.
 
 ### Automation gap — after the work
 
 Delivered work a repeatable **procedure**? Before proposing to *build* anything, run
-`npx @ericrisco/rsc capabilities`: covered by a skill or agent → use it, say nothing.
+`npx @irrever3nt/company-brain capabilities`: covered by a skill or agent → use it, say nothing.
 Not covered → one line, skill or agent. Rules: `skill-scout`.
 
 ---
@@ -84,16 +84,16 @@ is true, act on it **once** in the session:
 - the same hook seems to run several times;
 - the harness is wired for an assistant that is not the one running.
 
-Run `npx @ericrisco/rsc doctor`, and say in one line what is wrong **as a symptom**, not as
+Run `npx @irrever3nt/company-brain doctor`, and say in one line what is wrong **as a symptom**, not as
 a cause. Then:
 
 - **Nothing built** — `.rsc.json` without `.rsc/`: a clone. Name
-  `npx @ericrisco/rsc@<catalogVersion in .rsc.json> sync`, that exact version, **never** `@latest`
+  `npx @irrever3nt/company-brain@<catalogVersion in .rsc.json> sync`, that exact version, **never** `@latest`
   — a release nobody here adopted is drift. Ask in one line, **keep working either way**; silence
   is not a no, `.rsc/.no-harness` is.
 - Anything that only puts the harness back to what was already declared — dangling links, a
   repeated hook, a layout no version uses — say you are fixing it and run
-  `npx @ericrisco/rsc repair`. Restoring is not deciding, and a recoverable copy is kept.
+  `npx @irrever3nt/company-brain repair`. Restoring is not deciding, and a recoverable copy is kept.
 - Anything that would change a decision — moving to another assistant, adopting a skill a
   teammate added, disarming a gate — **ask first**. A `git pull` never rewrites someone's
   machine.

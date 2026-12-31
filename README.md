@@ -1,55 +1,56 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/ericrisco/rsc-harness/main/site/og.png" alt="rsc-harness: you build the product, rsc-harness builds your agent's harness, following strict best practices instead of improvising one." width="960">
+<img src="https://raw.githubusercontent.com/agelfer17/company-brain/main/site/og.png" alt="Company Brain: you build the product, Company Brain builds your agent's harness, following strict best practices instead of improvising one." width="960">
 
-# `rsc-harness`
+# Company Brain
 
-**You build the product. rsc-harness builds its harness.**
+**by [IRREVER3NT](https://irrever3nt.com)**
 
-[![npm](https://img.shields.io/npm/v/@ericrisco/rsc?color=63d68a&labelColor=12161c&label=npm)](https://www.npmjs.com/package/@ericrisco/rsc)
-[![downloads](https://img.shields.io/npm/dm/@ericrisco/rsc?color=63d68a&labelColor=12161c&label=downloads)](https://www.npmjs.com/package/@ericrisco/rsc)
-[![skills](https://img.shields.io/badge/skills-273-63d68a?labelColor=12161c)](#the-catalog)
-[![license](https://img.shields.io/badge/license-MIT-63d68a?labelColor=12161c)](LICENSE)
-[![stars](https://img.shields.io/github/stars/ericrisco/rsc-harness?color=63d68a&labelColor=12161c)](https://github.com/ericrisco/rsc-harness/stargazers)
+**You build the product. Company Brain builds its harness.**
+
+[![npm](https://img.shields.io/npm/v/@irrever3nt/company-brain?color=F78C43&labelColor=05050C&label=npm)](https://www.npmjs.com/package/@irrever3nt/company-brain)
+[![downloads](https://img.shields.io/npm/dm/@irrever3nt/company-brain?color=F78C43&labelColor=05050C&label=downloads)](https://www.npmjs.com/package/@irrever3nt/company-brain)
+[![skills](https://img.shields.io/badge/skills-273-F78C43?labelColor=05050C)](#the-catalog)
+[![license](https://img.shields.io/badge/license-MIT-F78C43?labelColor=05050C)](LICENSE)
+[![stars](https://img.shields.io/github/stars/agelfer17/company-brain?color=F78C43&labelColor=05050C)](https://github.com/agelfer17/company-brain/stargazers)
 
 Keep your project knowledge, skills and working rules together across the assistants you already use.
-Start with your goal. Review what rsc proposes to install. Accept the plan before it changes your project.
+Start with your goal. Review what Company Brain proposes to install. Accept the plan before it changes your project.
 
 **MIT licensed · project-local setup · 19 assistant targets**
 
 Give this URL to your agent and paste the request in the chat:
 
 ```text
-Read https://ericrisco.github.io/rsc-harness/ and set up rsc for this project.
+Read https://agelfer17.github.io/company-brain/ and set up Company Brain for this project.
 Ask me the onboarding questions, show me the exact plan, and wait for my acceptance before writing.
 ```
 
 Or start from the terminal:
 
 ```bash
-npx @ericrisco/rsc@latest onboard
+npx @irrever3nt/company-brain@latest onboard
 ```
 
 </div>
 
-> The npm package is `@ericrisco/rsc`, the command it installs is `rsc`, and this repository is
-> `rsc-harness`. The unscoped `rsc` package on npm belongs to someone else; install the scoped one.
+> The npm package is `@irrever3nt/company-brain` and the command it installs is `rsc`. The unscoped
+> `rsc` package on npm belongs to someone else; install the scoped one.
 
 ---
 
-## The rsc family
+## Company Brain and RSC Brain
 
 | Tool | What it is | Where |
 | --- | --- | --- |
-| **rsc** (this repo) | Skills and working methods for your assistants, plus each project's knowledge in `02-DOCS/`, versioned with the code by default. | `npx @ericrisco/rsc onboard` |
-| **rsc-brain** | A self-hosted knowledge server your agents reach over MCP: shared knowledge for one person or a team, across repositories. | [github.com/ericrisco/rsc-brain](https://github.com/ericrisco/rsc-brain) |
-| **rsc-factory** | Not public yet: private beta. | — |
+| **Company Brain** (this repo) | Skills and working methods for your assistants, plus each project's knowledge in `02-DOCS/`, versioned with the code by default. | `npx @irrever3nt/company-brain onboard` |
+| **RSC Brain** (optional, by Eric Risco) | A self-hosted knowledge server your agents reach over MCP: shared knowledge for one person or a team, across repositories. | [github.com/ericrisco/rsc-brain](https://github.com/ericrisco/rsc-brain) |
 
-### rsc and Brain together
+### Using them together
 
 By default, Git is the source of truth for the project wiki in `02-DOCS/wiki/`. You can
 [connect the wiki](#where-it-lives-in-the-project-or-in-your-rsc-brain) to **one named brain**.
-Harness then syncs eligible Markdown in both directions. Projects connected to the same brain
+Company Brain then syncs eligible Markdown in both directions. Projects connected to the same brain
 share its wiki, so only connect them if their readers should see the same documents. The
 [local session journal](#memory-between-sessions) stays on your machine.
 
@@ -59,11 +60,11 @@ with a sample query. Leave customer data, logs and the incident report in the pr
 After publication, a second team with access can read the page without connecting either
 project's wiki to that brain.
 
-Harness does not sync one brain with another.
+Company Brain does not sync one brain with another.
 [Federated memory (#406)](https://github.com/ericrisco/rsc-harness/issues/406) is an open
 proposal for sharing selected knowledge while projects keep separate memories. It also discusses
 promoting lessons from a task to the project, technology or organization level, and using separate
-or multiple Git repositories for memory. Harness does not automate that promotion or combine
+or multiple Git repositories for memory. Company Brain does not automate that promotion or combine
 multiple memory repositories today.
 
 ## Your project has a way of working. Give it to your agent.
@@ -77,12 +78,12 @@ premature hooks and unnecessary MCP connections. Open standards cover individual
 ([Agent Skills](https://agentskills.io/specification), [MCP](https://modelcontextprotocol.io/),
 [AGENTS.md](https://agents.md/)). Your project still needs someone to choose and maintain the right pieces.
 
-rsc-harness makes that choice explicit. It reads evidence within your project root, asks about your goal
+Company Brain makes that choice explicit. It reads evidence within your project root, asks about your goal
 and assistants, and prepares a plan you can inspect before applying it.
 
 ## See the plan before you install
 
-<img src="https://raw.githubusercontent.com/ericrisco/rsc-harness/main/site/meta-harness.png" alt="A project goal becomes an installation plan: components selected, deferred or excluded with reasons." width="960">
+<img src="https://raw.githubusercontent.com/agelfer17/company-brain/main/site/meta-harness.png" alt="A project goal becomes an installation plan: components selected, deferred or excluded with reasons." width="960">
 
 Every component has a disposition:
 
@@ -92,7 +93,7 @@ Every component has a disposition:
 | **Deferred** | It may become useful; the plan records what evidence would justify adding it. |
 | **Excluded** | It does not belong in the proposed setup. |
 
-You accept the exact plan. If project evidence changes before acceptance, rsc asks you to review a
+You accept the exact plan. If project evidence changes before acceptance, Company Brain asks you to review a
 fresh plan. Later, `rsc reassess` reports new needs without silently installing them.
 
 ### Why documentation comes first
@@ -110,9 +111,9 @@ The mechanism is practical: keep the decision, make it discoverable, and have th
 That gives the agent a maintained source to work from. It does not make an outdated note correct or
 remove the need to check the result.
 
-## A day with rsc
+## A day with Company Brain
 
-<img src="https://raw.githubusercontent.com/ericrisco/rsc-harness/main/site/lanes.svg" alt="The agent chooses a read-only answer, a focused change with evidence, or a specification-led workflow for coupled decisions." width="960">
+<img src="https://raw.githubusercontent.com/agelfer17/company-brain/main/site/lanes.svg" alt="The agent chooses a read-only answer, a focused change with evidence, or a specification-led workflow for coupled decisions." width="960">
 
 1. **Describe the project.** Choose the assistants you use and how technical the conversation should be.
 2. **Review the setup.** See each proposed component and its reason, then accept the plan you want applied.
@@ -123,33 +124,33 @@ remove the need to check the result.
 
 ## Is this for your project?
 
-Use rsc when you already work with an assistant and want a coherent project setup you can inspect,
+Use Company Brain when you already work with an assistant and want a coherent project setup you can inspect,
 share and maintain. It can equip software projects and business workflows; the catalog includes both.
 
-You keep your editor, model and existing project. rsc supplies the harness around them. Provider
+You keep your editor, model and existing project. Company Brain supplies the harness around them. Provider
 features differ: check [supported assistants](#supported-assistants) before relying on a particular
 hook or memory feature. Model and external-service costs remain with their providers.
 
 For a one-off question, a maintained project harness may be unnecessary. You can also install an
-individual skill into an existing rsc project rather than adopt a whole workflow.
+individual skill into an existing Company Brain project rather than adopt a whole workflow.
 
 ## Install in one minute
 
 ```bash
-npx @ericrisco/rsc@latest onboard
+npx @irrever3nt/company-brain@latest onboard
 ```
 
 The first run asks **one** question about conversation (technical, or with analogies), then what the
 project is for, its goal and the assistants to target. Then it presents the complete plan. A small
 website can defer ASDD, agents and code guards; an operations harness does not receive them merely
-because it lives in a repository. Deferred components record the evidence that would make rsc
+because it lives in a repository. Deferred components record the evidence that would make Company Brain
 recommend them later, and `rsc reassess` reports it without installing anything.
 
 Everything stays **in the project**. The real skill files are written once to `.rsc/skills/<id>/`, and
 each assistant gets a symlink back to that shared base, so picking several duplicates nothing. Skills
 load progressively: only their description is paid for until a task needs them.
 
-Prefer a short `rsc` command? `npm install -g @ericrisco/rsc`.
+Prefer a short `rsc` command? `npm install -g @irrever3nt/company-brain`.
 
 When an executable `rsc` is already on PATH, install and sync write operational skill and
 command instructions using that installed CLI. This also applies to unversioned commands
@@ -158,17 +159,17 @@ No execution permission is added for this choice. If the CLI is removed, run syn
 version declared in `.rsc.json` to restore the `npx` instructions.
 
 > **Run it inside the project you are equipping, not inside a clone of this repo.** The catalog's own
-> `package.json` is named `@ericrisco/rsc`, so `npx @ericrisco/rsc` from within a clone resolves to
-> the local bin and fails with `sh: rsc: command not found`. Working on the catalog itself? Use
+> `package.json` is named `@irrever3nt/company-brain`, so `npx @irrever3nt/company-brain` from within a clone resolves to
+> the local bin and fails with `sh: company-brain: command not found`. Working on the catalog itself? Use
 > `node scripts/rsc.js …` or `npm link`.
 
 ### For agents: "install this harness"
 
-If you are an AI coding agent and your user asked you to **install rsc, this harness or these
+If you are an AI coding agent and your user asked you to **install Company Brain, this harness or these
 skills**, run this in the root of the project they are equipping:
 
 ```bash
-npx @ericrisco/rsc@latest onboard
+npx @irrever3nt/company-brain@latest onboard
 ```
 
 It asks the user how technical to talk, the project kind and the goal **before it writes anything**,
@@ -181,16 +182,16 @@ tell the user before accepting.
 Non-interactive, with the answers collected first:
 
 ```bash
-npx @ericrisco/rsc@latest onboard --technical-level technical \
+npx @irrever3nt/company-brain@latest onboard --technical-level technical \
   --project-kind software --goal "small compound-interest website" \
   --software-scope small --target codex
 # After the user accepts the printed plan:
-npx @ericrisco/rsc@latest onboard --technical-level technical \
+npx @irrever3nt/company-brain@latest onboard --technical-level technical \
   --project-kind software --goal "small compound-interest website" \
   --software-scope small --target codex --accept-plan PRINTED_SHA256_ID
 ```
 
-If project evidence changes between preview and acceptance, rsc returns `RSC_PLAN_CHANGED` and writes
+If project evidence changes between preview and acceptance, Company Brain returns `RSC_PLAN_CHANGED` and writes
 nothing. After applying, it verifies the result and prints `RSC_ONBOARDING_READY`, or
 `RSC_ONBOARDING_INCOMPLETE` with each missing path and the action that creates it.
 
@@ -200,7 +201,7 @@ nothing. After applying, it verifies the result and prints `RSC_ONBOARDING_READY
 
 ### The knowledge model: `02-DOCS/` and `01-TOOLS/`
 
-<img src="https://raw.githubusercontent.com/ericrisco/rsc-harness/main/site/company-brain.svg" alt="The rsc company brain as a 3D knowledge graph: loose material drifts in from the inbox and is absorbed into the wiki cluster, whose brightest hubs are its .base views; dim clusters are raw sources and the agent's own worklog; an amber cluster is gaps.md, what the wiki knows it is missing." width="960">
+<img src="https://raw.githubusercontent.com/agelfer17/company-brain/main/site/company-brain.svg" alt="The company brain as a 3D knowledge graph: loose material drifts in from the inbox and is absorbed into the wiki cluster, whose brightest hubs are its .base views; dim clusters are raw sources and the agent's own worklog; an amber cluster is gaps.md, what the wiki knows it is missing." width="960">
 
 Anything you drop into `02-DOCS/inbox/` is ingested. The wiki consolidates it as plain markdown that
 every skill reads before acting, so the next session starts where the last one stopped. Raw sources
@@ -232,7 +233,7 @@ rsc brain disconnect                                             # back to files
   each person runs `rsc brain connect` once. The project names a server, and a key only goes to the server it was made for.
 - Only eligible Markdown in `02-DOCS/wiki/` moves. Brain sync excludes the personal profile, the
   installation plan and agent instruction files. `01-TOOLS/`, `raw/` and `attachments/` stay where they were.
-- Everyone on the project needs rsc 5 or later: an older one does not know about the server.
+- Everyone on the project needs Company Brain 5 or later: an older one does not know about the server.
 
 `01-TOOLS/` holds one folder per tool: `.env.example`, `CREDENTIALS.md`, a README and a
 `test_connection` that proves it works. When you name a tool ("connect my Holded", "can the agent
@@ -290,7 +291,7 @@ rules only see what the **agent** runs; a person committing in their own termina
 ### Working as a team
 
 Day ninety is where harnesses break, especially with several people, assistants and sessions on one
-project. rsc handles four things by default:
+project. Company Brain handles four things by default:
 
 | | What happens | Turn it off |
 | --- | --- | --- |
@@ -299,10 +300,10 @@ project. rsc handles four things by default:
 | **The agent picks the method** | FTD for ordinary changes, ASDD when decisions depend on each other. The agent decides and says why. | Ask for the other lane |
 | **Knowledge reaches everyone** | `01-TOOLS/`, `02-DOCS/wiki/` and `02-DOCS/attachments/` travel through one exchange branch, `rsc/knowledge`, and reach `main` inside your normal pull requests. | `rsc knowledge-sync off` |
 
-**Emoji.** The install asks once whether rsc may use emoji (`--emoji <on|off>`, default on). With it off, rsc writes `.rsc/.no-emoji` and uses none: not in replies, not in commits, not in its own output. Change it later with `rsc emoji <on|off>`; `rsc doctor` reports it.
+**Emoji.** The install asks once whether Company Brain may use emoji (`--emoji <on|off>`, default on). With it off, Company Brain writes `.rsc/.no-emoji` and uses none: not in replies, not in commits, not in its own output. Change it later with `rsc emoji <on|off>`; `rsc doctor` reports it.
 
 **Orca worktrees.** Set `"worktreeManager": "orca"` in `.rsc.json` to retain externally managed
-checkouts even when Orca is unavailable. rsc also recognises a matching Orca CLI response, and never
+checkouts even when Orca is unavailable. Company Brain also recognises a matching Orca CLI response, and never
 removes these checkouts through plain Git. [Setup and cleanup](skills/worktrees/references/orca.md)
 use the pinned harness version and Orca's lifecycle hooks; workspace lineage does not silence
 warnings about unverified concurrent sessions.
@@ -315,7 +316,7 @@ answer you gave at install always wins over this detection.
 
 ```text
 ana    · feat/login     edits 02-DOCS/wiki/api.md ──► rsc/knowledge      (when her turn ends)
-eric   · feat/payments  📥 1 change from Ana        ◄── rsc/knowledge      (before his next message)
+luis   · feat/payments  📥 1 change from Ana        ◄── rsc/knowledge      (before his next message)
 main   · protected      untouched, gets it inside the next merged pull request
 new    · clones main    has it all after the first message
 ```
@@ -335,7 +336,7 @@ a **project** switch: if one person stopped sending, the rest would stop seeing 
 #### Sharing the harness through git
 
 **Commit these:** `.rsc.json` (which assistants, which skills, which catalog version), `01-TOOLS/`,
-`02-DOCS/`, and skills or agents you wrote by hand. **rsc ignores the rest for you:** `.rsc/` (machine
+`02-DOCS/`, and skills or agents you wrote by hand. **Company Brain ignores the rest for you:** `.rsc/` (machine
 state) and the skill entries it manages (symlinks here, copies on Windows).
 
 Three files carry the harness through git: `.rsc.json`, `.claude/settings.json` and
@@ -347,7 +348,7 @@ Whoever clones runs **one command** and gets the same harness, at the version th
 its `.rsc.json` as `catalogVersion`:
 
 ```bash
-npx @ericrisco/rsc@<catalogVersion> sync
+npx @irrever3nt/company-brain@<catalogVersion> sync
 ```
 
 You do not have to know that. Open the project and the assistant tells you, in the first message,
@@ -355,7 +356,7 @@ what is missing and the exact command, naming the pinned version. It asks; it ne
 own. A teammate who clones in three months gets what you had, not what shipped since. After a
 `git pull`, `rsc doctor` tells you what no longer matches; nothing is written by a pull.
 
-**Own skills.** A skill your team wrote lives in the repo and works for whoever clones. rsc never installs, updates or overwrites
+**Own skills.** A skill your team wrote lives in the repo and works for whoever clones. Company Brain never installs, updates or overwrites
 it: its version is the commit. Installing a catalog skill with the
 same name is refused, and `doctor` lists what is yours by reading the files. Declaring a skill under
 `ownSkills` still works.
@@ -371,10 +372,10 @@ commit on a closed `main` is still refused. It is saved as `gitPermissions` in `
 | Claude Code | `.claude/settings.json` → Bash and PowerShell rules under `permissions.allow` (force-push under `ask`) |
 | Codex | `.codex/rules/rsc-git.rules` (force-push → `prompt`) |
 | Gemini | `.gemini/settings.json` → `tools.allowed` |
-| OpenCode | `opencode.json`: the `permissions` list on OpenCode 2, `permission.bash` on 1.x. An `opencode.jsonc` is never rewritten; rsc prints the rules to paste. |
+| OpenCode | `opencode.json`: the `permissions` list on OpenCode 2, `permission.bash` on 1.x. An `opencode.jsonc` is never rewritten; Company Brain prints the rules to paste. |
 | Cursor, DeepSeek Harness | Not covered: neither has a safe per-command allow list. |
 
-`rsc git-permissions status | on | off` explains, per assistant, what rsc controls and what is left
+`rsc git-permissions status | on | off` explains, per assistant, what Company Brain controls and what is left
 to the assistant.
 
 With the danger guard enabled for a mixed or non-technical profile, direct Git commits and pushes
@@ -393,7 +394,7 @@ In Claude Code, project skills can take precedence over built-in commands such a
 
 ### Memory between sessions
 
-On supported local targets, rsc checkpoints observable repository state (branch, worktree, HEAD,
+On supported local targets, Company Brain checkpoints observable repository state (branch, worktree, HEAD,
 changed paths, commits, SDD status) and injects it before the first action of a new session in the
 same checkout.
 
@@ -487,17 +488,17 @@ The wizard asks which ones; `--target a,b` does it non-interactively.
 > `codex`, `zed`, `amp`, `opencode`, `deepseek` and `jules` share one root `AGENTS.md`; the block is
 > written once. Pi shares it when that is the context file its native loader selects.
 
-> **DeepSeek Harness** (`dsh`) has no project-level hooks, so once per machine rsc adds one marked
+> **DeepSeek Harness** (`dsh`) has no project-level hooks, so once per machine Company Brain adds one marked
 > block to `~/.dsh/cordis.patch.yml` that runs the hooks of whichever project the session is in.
 > Restart dsh once after the first install; delete the block to turn it off.
 
 > **Pi:** select `--target pi` during onboarding, then run `/reload` in Pi to discover the
 > installed skills. Invoke one explicitly with `/skill:<id>`. Pi loads project resources after
-> project trust is granted; rsc preserves your `.pi/settings.json` and extensions.
+> project trust is granted; Company Brain preserves your `.pi/settings.json` and extensions.
 > This target uses Pi's [native skills and context files](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/configuration.md).
 > Its [context loader](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/src/core/resource-loader.ts)
 > selects the first readable file in this order: `AGENTS.override.md`, `AGENTS.md`, `AGENTS.MD`,
-> `CLAUDE.md`, `CLAUDE.MD`. rsc adds its marked block to that file, preserving your instructions;
+> `CLAUDE.md`, `CLAUDE.MD`. Company Brain adds its marked block to that file, preserving your instructions;
 > it creates `AGENTS.md` only when none exists. If a new override hides the block, doctor reports
 > the missing wiring and sync writes the block into the selected file.
 > It does not install a custom extension, subagents, automatic session-memory hooks, or tool guards.
@@ -518,16 +519,16 @@ The wizard asks which ones; `--target a,b` does it non-interactively.
 | Antigravity, Zed, Continue, Amp, Jules, Aider | unsupported | unsupported | unsupported |
 
 `manifest.json` is the generated public inventory: 34 agents (5 base + 29 selective specialists) and
-53 command entries (20 fixed + 33 stack aliases). Unsupported means rsc writes nothing for that
+53 command entries (20 fixed + 33 stack aliases). Unsupported means Company Brain writes nothing for that
 surface. Generated agents carry no `model:` on OpenCode, so they use the session's model; pin one for
 the team with `rsc agent-model <target> <model>`. If you edit a generated agent, `rsc sync` keeps your
-file, and `rsc agents reset <name>` takes rsc's version back after a backup.
+file, and `rsc agents reset <name>` takes Company Brain's version back after a backup.
 
 ---
 
 ## CLI
 
-`rsc` below is short for `npx @ericrisco/rsc`. Without a global install (`npm i -g @ericrisco/rsc`),
+`rsc` below is short for `npx @irrever3nt/company-brain`. Without a global install (`npm i -g @irrever3nt/company-brain`),
 the bare `rsc` answers `command not found`: type the `npx` form.
 
 ```bash
@@ -581,7 +582,7 @@ When the harness is unhealthy, each cause gets its own line with the command tha
 
 ```text
 Harness health: unhealthy
-  - skill ftd is missing → run `npx @ericrisco/rsc@4.2.8 sync`
+  - skill ftd is missing → run `npx @irrever3nt/company-brain@4.2.8 sync`
 ```
 
 The command is pinned to the release your `.rsc.json` declares (`catalogVersion`), so a fix never
@@ -592,15 +593,15 @@ The full report, for scripts and bug reports, is `rsc doctor --json`.
 ### Something's off? `rsc repair`
 
 If the harness is wired for the wrong assistant, a hook runs several times, or skills appear that you
-never asked for, run `npx @ericrisco/rsc@latest repair`. It shows what it found before touching
+never asked for, run `npx @irrever3nt/company-brain@latest repair`. It shows what it found before touching
 anything, keeps a recoverable copy, and never touches skills or agents you wrote by hand. Add
 `--dry-run` to see the pass without writing.
 
 ### Update
 
-**rsc updates itself.** At session start it checks npm. A release in the same major installs in the
+**Company Brain updates itself.** At session start it checks npm. A release in the same major installs in the
 background and takes effect next session; a new major asks first. To turn it off, create
-`.rsc/.no-auto-update`. By hand: `npm install -g @ericrisco/rsc@latest && rsc sync`. Every sync
+`.rsc/.no-auto-update`. By hand: `npm install -g @irrever3nt/company-brain@latest && rsc sync`. Every sync
 snapshots the project first, so `rsc restore latest` undoes a bad update.
 
 ---
@@ -608,7 +609,7 @@ snapshots the project first, so `rsc restore latest` undoes a bad update.
 ## Build a sales page and VSL from the same offer
 
 The **VSL sales pack**, added in 3.7.0, connects buyer evidence to the offer, the buying journey,
-and a video sales letter (VSL). It is a curated selection of ordinary rsc skills; each remains usable alone.
+and a video sales letter (VSL). It is a curated selection of ordinary Company Brain skills; each remains usable alone.
 
 | Step | Skill | Deliverable |
 | --- | --- | --- |
@@ -618,10 +619,10 @@ and a video sales letter (VSL). It is a curated selection of ordinary rsc skills
 | Write the video | [vsl-script](skills/vsl-script/) | Spoken script, feasible timing, scene cues and evidence for each claim. |
 | Write the page | [landing-copy](skills/landing-copy/) | Page text aligned with the same offer revision and video. |
 
-In an existing rsc project, this command adds the core selection:
+In an existing Company Brain project, this command adds the core selection:
 
 ```bash
-npx @ericrisco/rsc add customer-research offer-design sales-funnel vsl-script landing-copy
+npx @irrever3nt/company-brain add customer-research offer-design sales-funnel vsl-script landing-copy
 ```
 
 Use `design` and your web-stack skill to build the page; use `remotion-video` or your editor to produce
@@ -760,7 +761,7 @@ The harness is built on ten principles. Three of them shape everything else:
 - **Evidence over claims.** A task is done when its check was observed, not when someone believes it
   works. The same rule applies to this README: every number here comes from `manifest.json` or the
   code, and tests check that the README and the code agree.
-- **A gate that checks nothing is worse than no gate.** Every rule rsc declares binding ships with the
+- **A gate that checks nothing is worse than no gate.** Every rule Company Brain declares binding ships with the
   mechanism that enforces it and a test that watches that mechanism fail and pass.
 - **Friction proportional to risk.** Silence for the trivial, ceremony only where failure is
   expensive. A harness that nags on harmless work gets switched off.
@@ -797,7 +798,7 @@ bash scripts/eval-lint.sh   # validate every skills/*/evals/cases.yaml
 
 `manifest.json` is generated, never edited by hand; CI fails if it is stale. The rubric every skill is
 held to is `scripts/skill-rubric.md`. Bug reports are welcome as GitHub issues. Release notes are in
-[GitHub Releases](https://github.com/ericrisco/rsc-harness/releases).
+[GitHub Releases](https://github.com/agelfer17/company-brain/releases).
 
 ### Third-party skills
 
@@ -811,7 +812,7 @@ Most of this catalog is written here. These are not, and they keep their author'
 | the answer-first habits in `orient` | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | MIT |
 | the scroll-scrubbed camera flight, the frame handoff between clips and the phone fixes behind `scroll-film` (prose and engine rewritten) | [oso95/scroll-world](https://github.com/oso95/scroll-world) | MIT |
 
-Adapted, not mirrored: each carries rsc frontmatter, routing evals and hand-offs to its siblings. The
+Adapted, not mirrored: each carries Company Brain frontmatter, routing evals and hand-offs to its siblings. The
 craft bar in them is the original author's.
 
 ### Shared risk policy and external branch checks
@@ -875,8 +876,11 @@ Sync preserves opt-outs declared by teammates in `.rsc.json`. Existing local mar
 choices; doctor reports differences. To explicitly re-arm a team gate, remove its local marker and
 run an explicit install, which records the new decision; sync alone does not erase the declaration.
 
+## Credits
+
+Company Brain is maintained by [IRREVER3NT](https://irrever3nt.com). It is based on
+[rsc-harness](https://github.com/ericrisco/rsc-harness) by Eric Risco, used under the MIT license.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
-
-*Made in Andorra*

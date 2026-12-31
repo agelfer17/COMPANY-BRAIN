@@ -5,7 +5,7 @@
 import { spawnSync } from 'node:child_process';
 
 /** F05 — one sentence before the RSC_ONBOARDING_REQUIRED json, for whoever runs it outside a terminal. */
-export const ONBOARDING_REQUIRED_HINT = 'rsc needs a few answers before it writes anything: run `npx @ericrisco/rsc onboard` in a terminal to be asked them, or pass them as the flags listed below (the line below is for scripts and agents).';
+export const ONBOARDING_REQUIRED_HINT = 'rsc needs a few answers before it writes anything: run `npx @irrever3nt/company-brain onboard` in a terminal to be asked them, or pass them as the flags listed below (the line below is for scripts and agents).';
 
 /**
  * F09 — the `AGENT:` lines of the plan are instructions for an assistant relaying the plan to a
@@ -59,10 +59,10 @@ export function porcelainFiles(stdout) {
 }
 
 /**
- * R3-N03: `npx @ericrisco/rsc@<catalogVersion> commit-harness`, pinned like doctor's fix commands to the
+ * R3-N03: `npx @irrever3nt/company-brain@<catalogVersion> commit-harness`, pinned like doctor's fix commands to the
  * release this project declares, so the reference install it verifies against is that release's.
  */
-export const commitHarnessCommand = (version) => `npx @ericrisco/rsc${/^\d+\.\d+\.\d+(?:-[\w.]+)?$/.test(String(version || '')) ? `@${version}` : ''} commit-harness`;
+export const commitHarnessCommand = (version) => `npx @irrever3nt/company-brain${/^\d+\.\d+\.\d+(?:-[\w.]+)?$/.test(String(version || '')) ? `@${version}` : ''} commit-harness`;
 
 /** The one command that commits exactly these files, quoted for a POSIX shell when needed. */
 export function harnessCommitCommand(files, { emoji = true } = {}) {
@@ -85,8 +85,8 @@ export function nextStepLines({ cwd, plan, targetLabels, version = null }) {
   const commit = !repo
     ? 'Put this folder under git (`git init`) and commit the harness files, so your first change is reviewed on its own.'
     : files.length
-      ? `Commit the harness files on their own, before your first change: ${commitHarnessCommand(version)}`
-      : 'Commit the harness files on their own, before your first change (check `git status`).';
+      ? `Commit the harness files on their own, before any change: ${commitHarnessCommand(version)}`
+      : 'Commit the harness files on their own, before any change (check `git status`).';
   const assistants = targetLabels.length ? targetLabels.join(' or ') : 'your assistant';
   return [
     'Next steps:',

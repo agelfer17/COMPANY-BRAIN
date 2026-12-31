@@ -333,7 +333,7 @@ test('15b · ship option 1 gets the cleanup executed, and no longer asks anyone 
   const section = ship.slice(start, end);
   const runnable = section.split('\n').filter((l) => !l.trimStart().startsWith('#')).join('\n');
 
-  assert.doesNotMatch(runnable, /^npx @ericrisco\/rsc worktrees reap /m,
+  assert.doesNotMatch(runnable, /^npx @irrever3nt\/company-brain worktrees reap /m,
     'landing a branch must not require anyone to remember a cleanup command');
   assert.match(section, /post-merge/,
     'and it must say what does retire it, or the reader is left thinking nothing does');

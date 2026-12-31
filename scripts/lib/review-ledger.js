@@ -208,7 +208,7 @@ export const outcome = ledgerMutation(function (root, id, value, { now = new Dat
     return { ok: false, message: `rsc: the independent recovery-result owns the outcome for ${id}. See its decision queue entry.` };
   }
   if (!ledger.some((e) => e.type === 'finding' && e.id === id)) {
-    return { ok: false, message: `rsc: no finding "${id}" in ${LEDGER_PATH}. Run \`npx @ericrisco/rsc review ledger stats\` to see the recorded ids.` };
+    return { ok: false, message: `rsc: no finding "${id}" in ${LEDGER_PATH}. Run \`npx @irrever3nt/company-brain review ledger stats\` to see the recorded ids.` };
   }
   append(root, [{ type: 'outcome', id, outcome: value, at: now }]);
   return { ok: true, message: `${id}: ${value}` };

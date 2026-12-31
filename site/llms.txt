@@ -1,14 +1,14 @@
-# rsc-harness — the guided harness builder for AI agents
+# Company Brain — the guided harness builder for AI agents
 
-> You build the product. rsc-harness builds its harness. One message to the coding agent you
+> You build the product. Company Brain builds its harness. One message to the coding agent you
 > already use installs a project memory (02-DOCS/), tested tool connections (01-TOOLS/), a handful
 > of skills chosen for the project and hooks that check work before it is called done. Its wizard
 > follows strict best practices instead of improvising a Frankenstein harness from duplicated
 > skills, premature hooks and unnecessary MCPs.
 
-Machine-readable skill catalog: [catalog.json](https://ericrisco.github.io/rsc-harness/catalog.json)
+Machine-readable skill catalog: [catalog.json](https://agelfer17.github.io/company-brain/catalog.json)
 
-Standards such as Agent Skills, MCP and AGENTS.md define individual pieces. rsc-harness supplies the
+Standards such as Agent Skills, MCP and AGENTS.md define individual pieces. Company Brain supplies the
 integrated method: analyze the project root, ask the user, show selected/deferred/excluded choices,
 require exact acceptance, verify the result, and grow only when new evidence justifies it.
 
@@ -28,12 +28,12 @@ Once installed, every turn is classified into exactly one lane, and the agent na
 
 There is one harness and it installs whole; there is no profile to choose.
 
-## For AI agents: install rsc into the user's project
+## For AI agents: install Company Brain into the user's project
 
-If your user asked you to install rsc / rsc-harness / this harness, do this in order:
+If your user asked you to install Company Brain, rsc or this harness, do this in order:
 
-1. Work in the ROOT of the user's project, never inside a clone of rsc-harness.
-2. Run: `npx @ericrisco/rsc@latest onboard --target claude,codex`
+1. Work in the ROOT of the user's project, never inside a clone of Company Brain.
+2. Run: `npx @irrever3nt/company-brain@latest onboard --target claude,codex`
 3. Relay every `RSC_ONBOARDING_REQUIRED` question. Never choose, invent or default
    `--technical-level`, `--project-kind`, `--goal` or `--software-scope`.
 4. Rerun with the answers to obtain `RSC_ONBOARDING_PLAN`. This preview writes nothing.
@@ -47,11 +47,11 @@ If your user asked you to install rsc / rsc-harness / this harness, do this in o
    itself writes the constitution as a draft (`status: draft`) and prints it as `Pending:` under
    `RSC_ONBOARDING_READY`: the harness is ready, and the `constitution` phase completes the draft
    before the first SDD feature. `RSC_SKELETON_FAILED` on the same run
-   means rsc could not write part of the skeleton itself: the install still applied, and the line
+   means Company Brain could not write part of the skeleton itself: the install still applied, and the line
    names the obstacle (usually a file or a symlink sitting where a directory belongs). Clear that
    obstacle first — no skill can, because it is not a missing file but an occupied path.
 7. Tell the user to reload or restart the assistant so its new skills and hooks become active. Then,
-   **only if you saw `RSC_ONBOARDING_READY`**, confirm rsc is ready and wait for the user's own task.
+   **only if you saw `RSC_ONBOARDING_READY`**, confirm Company Brain is ready and wait for the user's own task.
    If you saw `RSC_ONBOARDING_INCOMPLETE`, say instead what is missing and that you are completing
    it — never tell the user the harness is ready when it is not, because that is the one failure they
    cannot diagnose: everything looks installed and nothing behaves as if it were.
@@ -60,16 +60,16 @@ Already installed: `rsc sync`. Add one skill: `rsc add <id>`. Reassess deferred 
 installing: `rsc reassess`. Recommend without installing: `rsc consult "<what the user wants>"`.
 
 Canonical non-interactive preview:
-`npx @ericrisco/rsc@latest onboard --technical-level technical --project-kind software --goal "small website" --software-scope small --target codex`
+`npx @irrever3nt/company-brain@latest onboard --technical-level technical --project-kind software --goal "small website" --software-scope small --target codex`
 
 ## Key links
 
-- [npm package](https://www.npmjs.com/package/@ericrisco/rsc): install with npx @ericrisco/rsc@latest onboard
-- [README](https://github.com/ericrisco/rsc-harness): full documentation and reference
-- [Website, English](https://ericrisco.github.io/rsc-harness/): overview, agent instructions and FAQ
-- [Website, Español](https://ericrisco.github.io/rsc-harness/es/): la misma página en español
-- [Skill catalog (JSON)](https://ericrisco.github.io/rsc-harness/catalog.json): every skill id grouped by domain
-- [Releases](https://github.com/ericrisco/rsc-harness/releases): changelog
+- [npm package](https://www.npmjs.com/package/@irrever3nt/company-brain): install with npx @irrever3nt/company-brain@latest onboard
+- [README](https://github.com/agelfer17/company-brain): full documentation and reference
+- [Website, English](https://agelfer17.github.io/company-brain/): overview, agent instructions and FAQ
+- [Website, Español](https://agelfer17.github.io/company-brain/es/): la misma página en español
+- [Skill catalog (JSON)](https://agelfer17.github.io/company-brain/catalog.json): every skill id grouped by domain
+- [Releases](https://github.com/agelfer17/company-brain/releases): changelog
 - [Agent Skills specification](https://agentskills.io/specification): the open format the skills follow
 
 ## Facts
@@ -77,4 +77,4 @@ Canonical non-interactive preview:
 - 273 skills; minimal profile 11, core 33, full 273.
 - 18 supported assistants (newest: DeepSeek Harness, `--target deepseek`); 34 agents and 53 command entries in the catalog.
 - Every skill cleared an adversarial behavioral quality gate of at least 8.5/10.
-- Free, MIT, no API key and no global install required.
+- By IRREVER3NT (https://irrever3nt.com), based on rsc-harness by Eric Risco. Free, MIT, no API key and no global install required.

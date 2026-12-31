@@ -100,7 +100,7 @@ const anyCase = (name) => name.replace(/[a-z]/g, (c) => `[${c.toUpperCase()}${c}
 const ignoreText = ({ url, brain }, stays, keeps) => [
   BRAIN_BLOCK_START,
   `# The wiki of this project lives in RSC Brain: ${url} (${brain}).`,
-  '# To get its documents: npx @ericrisco/rsc@latest brain connect',
+  '# To get its documents: npx @irrever3nt/company-brain@latest brain connect',
   ...(keeps ? [] : [
     `/${WIKI}**/*.md`,
     // What the brain never takes, by the same rules as `pathProblem`: hidden files and files for the assistants.
@@ -179,7 +179,7 @@ export async function chooseBrain({ url, brain, env, pick }) {
  */
 export async function connect({ cwd = process.cwd(), url: given, brain: wanted, keepGit, move = false, env = process.env, say = () => {}, signIn, pick, refresh, sync: syncOpts = {} } = {}) {
   const manifest = readManifest(cwd);
-  if (!manifest) throw new Error('Aquí no hay un harness instalado (falta .rsc.json). Instálalo primero: npx @ericrisco/rsc@latest onboard');
+  if (!manifest) throw new Error('Aquí no hay un harness instalado (falta .rsc.json). Instálalo primero: npx @irrever3nt/company-brain@latest onboard');
   const was = declared(cwd) || lostLink(cwd);
   const address = given || was?.url;
   if (!address) throw new Error('Di la dirección de tu Brain: rsc brain connect https://brain.ejemplo.com');

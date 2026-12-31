@@ -21,13 +21,13 @@ test('installed CLI is preferred in operational instructions; version pins and u
   const options = { cwd: root, target: 'claude', skillIds: ['suggest', 'implement'], policy: { baseAgents: false, memory: false, codeHooks: false } };
   await applyInstall(options);
   assert.match(text(root, '.rsc/skills/implement/SKILL.md'), /`rsc risk/);
-  assert.doesNotMatch(text(root, '.rsc/skills/implement/SKILL.md'), /npx @ericrisco\/rsc risk/);
-  assert.match(text(root, '.rsc/skills/suggest/SKILL.md'), /npx @ericrisco\/rsc@<catalogVersion/);
+  assert.doesNotMatch(text(root, '.rsc/skills/implement/SKILL.md'), /npx @irrever3nt\/company-brain risk/);
+  assert.match(text(root, '.rsc/skills/suggest/SKILL.md'), /npx @irrever3nt\/company-brain@<catalogVersion/);
   assert.deepEqual(JSON.parse(text(root, '.claude/settings.json')).permissions, permissions);
   // Same-version sync notices the CLI disappeared and restores the runnable fallback.
   rmSync(exe);
   await applyInstall(options);
-  assert.match(text(root, '.rsc/skills/implement/SKILL.md'), /npx @ericrisco\/rsc risk/);
+  assert.match(text(root, '.rsc/skills/implement/SKILL.md'), /npx @irrever3nt\/company-brain risk/);
   assert.deepEqual(JSON.parse(text(root, '.claude/settings.json')).permissions, permissions);
 });
 
@@ -48,9 +48,9 @@ test('discovery ignores relative PATH entries and non-executable files; never ru
 });
 
 test('rewriting leaves version pins, other packages and fallback instructions exact', () => {
-  const source = '`npx @ericrisco/rsc risk`\nnpx -y @ericrisco/rsc doctor\nnpx @ericrisco/rsc@4.1.1 sync\nnpx @ericrisco/rsc@latest upgrade\nnpx @other/rsc risk';
+  const source = '`npx @irrever3nt/company-brain risk`\nnpx -y @irrever3nt/company-brain doctor\nnpx @irrever3nt/company-brain@4.1.1 sync\nnpx @irrever3nt/company-brain@latest upgrade\nnpx @other/rsc risk';
   assert.equal(cliInstructions(source, false), source);
-  assert.equal(cliInstructions(source, true), '`rsc risk`\nrsc doctor\nnpx @ericrisco/rsc@4.1.1 sync\nnpx @ericrisco/rsc@latest upgrade\nnpx @other/rsc risk');
+  assert.equal(cliInstructions(source, true), '`rsc risk`\nrsc doctor\nnpx @irrever3nt/company-brain@4.1.1 sync\nnpx @irrever3nt/company-brain@latest upgrade\nnpx @other/rsc risk');
 });
 
 test('slash commands use the installed CLI and keep user command collisions', (t) => {
@@ -64,7 +64,7 @@ test('slash commands use the installed CLI and keep user command collisions', (t
   const result = reconcileCommands('claude', root, [], commands);
   assert.ok(result.written.length);
   const bodies = result.written.map((p) => readFileSync(p, 'utf8')).join('\n');
-  assert.doesNotMatch(bodies, /npx @ericrisco\/rsc memory/);
+  assert.doesNotMatch(bodies, /npx @irrever3nt\/company-brain memory/);
   assert.match(bodies, /rsc memory/);
   const custom = result.written[0]; writeFileSync(custom, 'My command');
   reconcileCommands('claude', root, [], commands);

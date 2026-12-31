@@ -37,7 +37,7 @@ test('retired-model follows CURRENT_CLAUDE, not a hardcoded list', () => {
 test('generator-id: an internal id offered as something to invoke fails', () => {
   assert.deepEqual(rules('Invoke memory:learn for exactly one proposed lesson: $ARGUMENTS'), ['generator-id']);
   assert.deepEqual(rules('Use the sello backing for this checkpoint: $ARGUMENTS'), ['generator-id']);
-  assert.deepEqual(rules('For exactly one proposed lesson: run `npx @ericrisco/rsc memory learn`'), []);
+  assert.deepEqual(rules('For exactly one proposed lesson: run `npx @irrever3nt/company-brain memory learn`'), []);
 });
 
 test('history-phrase: the prompt narrating its own past fails; a fact about the world passes', () => {

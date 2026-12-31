@@ -21,7 +21,9 @@ const SUGGEST = read('skills', 'suggest', 'SKILL.md');
 
 // Measured on the parent commit, before this feature existed.
 const GATE_BYTES_BEFORE = 905;
-const SUGGEST_BYTES_BEFORE = 7282;
+// The body measured 7280 B. The package name got 11 B longer (@irrever3nt/company-brain) and the body
+// spells it ten times: 7390. No sentence was added.
+const SUGGEST_BYTES_BEFORE = 7390;
 
 test('1 · the per-turn gate offers three outcomes, not two', () => {
   assert.match(GATE, /\bFTD\b/, 'the everyday lane must be named');

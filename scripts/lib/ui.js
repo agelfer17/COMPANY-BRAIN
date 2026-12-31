@@ -63,32 +63,31 @@ export const humanAtTerminal = (env = process.env) => interactive() && !agentDri
 const C = {
   dim: (s) => `\x1b[2m${s}\x1b[22m`,
   bold: (s) => `\x1b[1m${s}\x1b[22m`,
-  cyan: (s) => `\x1b[36m${s}\x1b[39m`,
-  green: (s) => `\x1b[32m${s}\x1b[39m`,
+  accent: (s) => `\x1b[38;2;247;140;67m${s}\x1b[39m`,
+  picked: (s) => `\x1b[38;2;255;179;122m${s}\x1b[39m`,
 };
 
-// Big block RSC wordmark, built from per-letter grids so rows always align.
-const _R = ['████████', '██    ██', '██    ██', '██    ██', '████████', '██  ██', '██   ██', '██    ██', '██    ██'];
-const _S = [' ███████', '██', '██', '██', ' ██████', '      ██', '      ██', '      ██', '███████'];
-const _C = [' ███████', '██    ██', '██', '██', '██', '██', '██', '██    ██', ' ███████'];
-const _padW = 9;
-const _pad = (s) => s + ' '.repeat(Math.max(0, _padW - [...s].length));
-const ART = _R.map((_, i) => `  ${_pad(_R[i])}  ${_pad(_S[i])}  ${_pad(_C[i])}`);
+// Big block IRREVER3NT wordmark, built from per-letter grids so rows always align.
+const GLYPHS = {
+  I: ['██', '██', '██', '██', '██'],
+  R: ['█████ ', '██  ██', '█████ ', '██ ██ ', '██  ██'],
+  E: ['█████', '██   ', '████ ', '██   ', '█████'],
+  V: ['██  ██', '██  ██', '██  ██', ' ████ ', '  ██  '],
+  3: ['█████ ', '    ██', ' ████ ', '    ██', '█████ '],
+  N: ['██   ██', '███  ██', '██ █ ██', '██  ███', '██   ██'],
+  T: ['██████', '  ██  ', '  ██  ', '  ██  ', '  ██  '],
+};
+const ART = GLYPHS.I.map((_, r) => `  ${[...'IRREVER3NT'].map((l) => GLYPHS[l][r]).join(' ')}`);
 
-// HSL → RGB (s=1, l=0.6) for a true rainbow.
-function hsl(h, s = 1, l = 0.6) {
-  const c = (1 - Math.abs(2 * l - 1)) * s;
-  const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
-  const m = l - c / 2;
-  let r = 0; let g = 0; let b = 0;
-  if (h < 60) { r = c; g = x; } else if (h < 120) { r = x; g = c; }
-  else if (h < 180) { g = c; b = x; } else if (h < 240) { g = x; b = c; }
-  else if (h < 300) { r = x; b = c; } else { r = c; b = x; }
-  return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+// Brand gradient: #F78C43 → #FFB37A and back, over a 360-step phase.
+function brand(step) {
+  const k = (1 - Math.cos((step / 180) * Math.PI)) / 2;
+  const mix = (a, b) => Math.round(a + (b - a) * k);
+  return [mix(0xf7, 0xff), mix(0x8c, 0xb3), mix(0x43, 0x7a)];
 }
 
-// One frame: rainbow per character, diagonal phase, revealed up to `cols`.
-const SPARK_C = ['\x1b[1;97m', '\x1b[1;93m', '\x1b[1;96m']; // bright white / yellow / cyan
+// One frame: brand gradient per character, diagonal phase, revealed up to `cols`.
+const SPARK_C = ['\x1b[1;97m', '\x1b[1;38;2;255;210;174m', '\x1b[1;38;2;255;179;122m']; // white / brand peaches
 
 // `n` random twinkles as a Map "r,c" -> pre-coloured glyph string.
 function sparkles(n, rows, W) {
@@ -103,7 +102,7 @@ function sparkles(n, rows, W) {
   return m;
 }
 
-// One frame: rainbow per character (or white), revealed up to `cols`, with
+// One frame: brand gradient per character (or white), revealed up to `cols`, with
 // sparkles overlaid on top wherever the map has a position.
 function frame(phase, cols, sparks, white) {
   return ART.map((line, r) => {
@@ -115,7 +114,7 @@ function frame(phase, cols, sparks, white) {
       const ch = chars[c];
       if (ch === ' ') { out += ' '; continue; }
       if (white) { out += `\x1b[1;97m${ch}`; continue; }
-      const [rr, gg, bb] = hsl((c * 5 + r * 14 + phase * 20) % 360);
+      const [rr, gg, bb] = brand((c * 5 + r * 14 + phase * 20) % 360);
       out += `\x1b[1;38;2;${rr};${gg};${bb}m${ch}`;
     }
     return `\x1b[2K${out}\x1b[0m`;
@@ -127,7 +126,7 @@ export async function banner(skillCount = 'all') {
   if (!stdout.isTTY) {
     say('');
     for (const l of ART) say(l);
-    say(`  ${skillCount} skills · one CLI · zero bloat`);
+    say(`  Company Brain · ${skillCount} skills`);
     return;
   }
   const rows = ART.length;
@@ -142,11 +141,11 @@ export async function banner(skillCount = 'all') {
     const edge = new Map();
     const er = Math.floor(Math.random() * rows);
     edge.set(`${er},${Math.min(cols - 1, W - 1)}`, `\x1b[1;97m${glyph().edge}`);
-    if (Math.random() < 0.5) edge.set(`${Math.floor(Math.random() * rows)},${Math.min(cols, W - 1)}`, '\x1b[1;93m·');
+    if (Math.random() < 0.5) edge.set(`${Math.floor(Math.random() * rows)},${Math.min(cols, W - 1)}`, '\x1b[1;38;2;255;179;122m·');
     stdout.write(frame(0, cols, edge));
     await sleep(12);
   }
-  // 2) flowing rainbow diagonal sweeps with twinkling sparkles
+  // 2) flowing brand gradient diagonal sweeps with twinkling sparkles
   for (let phase = 1; phase <= 30; phase++) {
     stdout.write(`\x1b[${rows}A`);
     stdout.write(frame(phase, W, sparkles(4, rows, W)));
@@ -161,10 +160,10 @@ export async function banner(skillCount = 'all') {
     stdout.write(frame(15, W, sparkles(3, rows, W)));
     await sleep(60);
   }
-  // settle on a final rainbow snapshot
+  // settle on a final brand gradient snapshot
   stdout.write(`\x1b[${rows}A`);
   stdout.write(frame(15, W));
-  say(C.dim(`  ${skillCount} skills · one CLI · zero bloat`));
+  say(C.dim(`  Company Brain · ${skillCount} skills`));
   stdout.write('\x1b[?25h'); // show cursor
 }
 
@@ -200,7 +199,7 @@ function tuiSelect(question, options) {
       C.bold(question),
       C.dim(`  ${glyph().updown} move · enter select · esc back`),
       ...options.map((o, idx) =>
-        idx === i ? `${C.cyan(glyph().pointer)} ${C.cyan(o.label)}` : `  ${o.label}`),
+        idx === i ? `${C.accent(glyph().pointer)} ${C.accent(o.label)}` : `  ${o.label}`),
     ]);
     render();
     const stop = captureKeys((str, key) => {
@@ -238,9 +237,9 @@ function tuiChecklist(title, items) {
       const rows = [];
       for (let r = top; r < top + VISIBLE; r++) {
         const it = items[r];
-        const box = sel.has(r) ? C.green(glyph().on) : glyph().off;
+        const box = sel.has(r) ? C.picked(glyph().on) : glyph().off;
         const line = `${box} ${it.label}`;
-        rows.push(r === cur ? `${C.cyan(glyph().pointer)} ${C.cyan(line)}` : `  ${line}`);
+        rows.push(r === cur ? `${C.accent(glyph().pointer)} ${C.accent(line)}` : `  ${line}`);
       }
       const more = items.length > VISIBLE ? C.dim(`  (${cur + 1}/${items.length})`) : '';
       paint([

@@ -1,6 +1,6 @@
 name: release
 
-# Publishes rsc-universal to npm and forces a new version on every push to main.
+# Publishes @irrever3nt/company-brain to npm and forces a new version on every push to main.
 # Manual runs (workflow_dispatch) let you pick patch / minor / major. A PR that sets package.json
 # above the published version has chosen the number itself: that version is published as is.
 #
@@ -9,7 +9,7 @@ name: release
 #
 # npm trusts this file, from the `npm` environment (main only), through OIDC: there is no token to
 # store or renew. Set up once with
-#   npm trust github @ericrisco/rsc --file release.yml --repo ericrisco/rsc-harness --env npm --allow-publish
+#   npm trust github @irrever3nt/company-brain --file release.yml --repo agelfer17/company-brain --env npm --allow-publish
 # and publish within two days: npm drops a trust that has never published. Then remove it and repeat.
 # Renaming this file or that environment breaks publishing until npm is told. Needs main to allow
 # the GITHUB_TOKEN to push (no protection rule blocking Actions, or use a PAT).
@@ -131,8 +131,8 @@ jobs:
       # --- bump version (auto-patch on push; chosen bump on manual run) ---------
       - name: Configure git identity
         run: |
-          git config user.name "Eric Risco"
-          git config user.email "erisco@icloud.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       # The registry is the source of truth for "what is already released". If a previous run
       # published and tagged but failed to push the bump commit back (main advanced under it),
       # package.json is left behind and every later run recomputes the SAME version, hits
@@ -145,7 +145,7 @@ jobs:
       - name: Reconcile version with the registry
         id: released
         run: |
-          REGISTRY="$(npm view @ericrisco/rsc version 2>/dev/null || echo 0.0.0)"
+          REGISTRY="$(npm view @irrever3nt/company-brain version 2>/dev/null || echo 0.0.0)"
           TAGGED="$(git tag -l 'v[0-9]*' | sed 's/^v//' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)"
           PUBLISHED="$(printf '%s\n%s\n' "$REGISTRY" "${TAGGED:-0.0.0}" | sort -V | tail -1)"
           echo "registry=$REGISTRY tagged=${TAGGED:-none} released=$PUBLISHED"

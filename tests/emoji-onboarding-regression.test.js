@@ -37,7 +37,7 @@ function printedArgs(text, prefix) {
   const command = line.slice(line.indexOf(prefix) + prefix.length);
   const args = command.trim().split(/\s+/);
   assert.equal(args[0], 'npx');
-  assert.match(args[1], /^@ericrisco\/rsc@/);
+  assert.match(args[1], /^@irrever3nt\/company-brain@/);
   assert.equal(args[2], 'onboard');
   return args.slice(2);
 }

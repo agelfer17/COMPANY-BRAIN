@@ -985,13 +985,13 @@ function brainDue(root) {
     const told = join(root, '.rsc', '.brain-lost');
     try { if (Date.now() - statSync(told).mtimeMs < 6 * 3_600_000) return {}; } catch { /* first time */ }
     try { writeFileSync(told, ''); } catch { return {}; }
-    return { say: 'El wiki de este proyecto vive en RSC Brain, pero .rsc.json ya no lo dice (lo reescribió un rsc anterior a la 5.0) y no se está sincronizando. Para arreglarlo: npx @ericrisco/rsc@latest brain connect' };
+    return { say: 'El wiki de este proyecto vive en RSC Brain, pero .rsc.json ya no lo dice (lo reescribió un rsc anterior a la 5.0) y no se está sincronizando. Para arreglarlo: npx @irrever3nt/company-brain@latest brain connect' };
   }
   if (!existsSync(brainStore())) { // the declaration came with a pull and this machine's hooks are from before it
     const told = join(root, '.rsc', '.brain-offered');
     if (existsSync(told)) return {};
     try { writeFileSync(told, ''); } catch { return {}; }
-    return { say: 'El wiki de este proyecto vive ahora en RSC Brain y esta copia no está conectada: faltan sus documentos. Para traerlos: npx @ericrisco/rsc@latest brain connect' };
+    return { say: 'El wiki de este proyecto vive ahora en RSC Brain y esta copia no está conectada: faltan sus documentos. Para traerlos: npx @irrever3nt/company-brain@latest brain connect' };
   }
   return { run: true };
 }

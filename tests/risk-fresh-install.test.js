@@ -75,7 +75,7 @@ test('F12 · the first rsc risk names the uncommitted harness as the cause of ti
   assert.equal(json.uncommittedHarness.tierWithout, 1);
 
   // N04 / R2-N01: risk repeats the same short command as the next steps; it commits rsc's files only.
-  assert.match(out.stdout, /^ {2}npx @ericrisco\/rsc@\d+\.\d+\.\d+\S* commit-harness$/m);
+  assert.match(out.stdout, /^ {2}npx @irrever3nt\/company-brain@\d+\.\d+\.\d+\S* commit-harness$/m);
   assert.doesNotMatch(json.uncommittedHarness.gitCommand, /ftd\/post-tasks\.md|src\/app\.ts/);
   assert.equal(run(cwd, ['commit-harness']).status, 0);
   assert.match(git(cwd, 'status', '--porcelain'), /\?\? 02-DOCS\/wiki\/ftd\//, 'the feature document is still the person\'s to commit');

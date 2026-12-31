@@ -19,10 +19,10 @@ const nul = (out) => (out || '').split('\0').filter(Boolean);
 // merge-base with `--base`, or with the trunk when none is given.
 export function changedPaths(root, base = null, cfg = readEffectiveConfig(root)) {
   const ref = base || trunkRef(root, cfg);
-  if (!ref) return { ok: false, message: 'rsc: no base to compare against. Pass --base <ref> or the paths themselves: npx @ericrisco/rsc risk <path…>' };
+  if (!ref) return { ok: false, message: 'rsc: no base to compare against. Pass --base <ref> or the paths themselves: npx @irrever3nt/company-brain risk <path…>' };
   const head = git(root, ['rev-parse', 'HEAD']);
   const mb = head ? (git(root, ['merge-base', 'HEAD', ref]) || '').trim() : '';
-  if (!mb) return { ok: false, message: `rsc: cannot find a common ancestor with ${ref}. Pass --base <ref> or the paths themselves: npx @ericrisco/rsc risk <path…>` };
+  if (!mb) return { ok: false, message: `rsc: cannot find a common ancestor with ${ref}. Pass --base <ref> or the paths themselves: npx @irrever3nt/company-brain risk <path…>` };
   // --no-renames: a rename reports both paths, so moving a file OUT of a tier-2 place still counts.
   // Nested worktrees are skipped only while UNTRACKED (another checkout sitting in the tree). Once
   // committed, a path under them is part of the change and keeps its tier.
@@ -97,14 +97,14 @@ export function render(r) {
     // only when they are the whole reason for tier 2.
     ...(r.uncommittedHarness ? [
       r.uncommittedHarness.onlyCause
-        ? `harness not committed: .rsc.json is not in git yet, and the ${r.uncommittedHarness.paths.length} file(s) marked "rsc install" below are exactly what rsc installed. They are what makes this tier 2; your change alone is tier ${r.uncommittedHarness.tierWithout}. Commit them first, on their own, then run \`npx @ericrisco/rsc risk\` again:`
+        ? `harness not committed: .rsc.json is not in git yet, and the ${r.uncommittedHarness.paths.length} file(s) marked "rsc install" below are exactly what rsc installed. They are what makes this tier 2; your change alone is tier ${r.uncommittedHarness.tierWithout}. Commit them first, on their own, then run \`npx @irrever3nt/company-brain risk\` again:`
         : `harness not committed: .rsc.json is not in git yet, and the ${r.uncommittedHarness.paths.length} file(s) marked "rsc install" below are exactly what rsc installed. Commit them first, on their own, so the next \`rsc risk\` reads only your change:`,
       `  ${r.uncommittedHarness.command}`,
       // Review round 2: a changed file the install owns that is not what rsc wrote is the person's
       // change. It is said, and it never goes in the harness commit.
       ...(r.uncommittedHarness.excludedTiers || []).map((f) => `  ${staysOutLine(f)}`),
     ] : []),
-    ...(r.escalate && !r.uncommittedHarness?.onlyCause ? ['escalate: asdd — tier 2 needs a spec linked to this branch (`branch: <name>` in its frontmatter) that passes `npx @ericrisco/rsc spec gate`; push and PR are refused until it exists. Write it now, before more code.'] : []),
+    ...(r.escalate && !r.uncommittedHarness?.onlyCause ? ['escalate: asdd — tier 2 needs a spec linked to this branch (`branch: <name>` in its frontmatter) that passes `npx @irrever3nt/company-brain spec gate`; push and PR are refused until it exists. Write it now, before more code.'] : []),
     ...(r.policySource ? [`policy: ${r.policySource}`] : []),
     ...(r.rules || []).map(r => `  rule: ${r.class} in ${r.path}: ${r.because}`),
     ...(r.configError ? [`config ignored: ${r.configError}`] : []),

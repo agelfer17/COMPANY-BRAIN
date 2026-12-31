@@ -63,7 +63,7 @@ test('F05 · outside a terminal, one human sentence comes before the machine lin
   const lines = out.stderr.trim().split('\n');
   assert.equal(lines.length, 2, out.stderr);
   assert.match(lines[0], /^rsc needs a few answers before it writes anything/);
-  assert.match(lines[0], /npx @ericrisco\/rsc onboard/);
+  assert.match(lines[0], /npx @irrever3nt\/company-brain onboard/);
   assert.ok(lines[1].startsWith('RSC_ONBOARDING_REQUIRED {'), 'the machine line is still a line of its own');
   const payload = JSON.parse(lines[1].slice('RSC_ONBOARDING_REQUIRED '.length));
   assert.equal(payload.code, 'RSC_ONBOARDING_REQUIRED');
@@ -206,7 +206,7 @@ test('F10 · after READY, three next steps: one short commit command, the assist
   const after = out.slice(out.indexOf('RSC_ONBOARDING_READY'));
   assert.match(after, /Next steps:/);
   const step = /^ {2}1\. .*$/m.exec(after)?.[0] || '';
-  assert.match(step, /1\. Commit the harness files on their own, before your first change: npx @ericrisco\/rsc@\d+\.\d+\.\d+\S* commit-harness$/);
+  assert.match(step, /1\. Commit the harness files on their own, before any change: npx @irrever3nt\/company-brain@\d+\.\d+\.\d+\S* commit-harness$/);
   assert.ok(step.length < 120, `a line a person can read: ${step.length} characters`);
   assert.doesNotMatch(after, /git add /);
   assert.match(after, /2\. Open Claude Code in this folder/);
