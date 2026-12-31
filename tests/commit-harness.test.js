@@ -131,10 +131,10 @@ test('next steps and risk pin commit-harness to the project\'s release', () => {
   const applied = run(cwd, [...ARGS, '--accept-plan', id]).stdout;
   const version = JSON.parse(readFileSync(join(cwd, '.rsc.json'), 'utf8')).catalogVersion;
   assert.match(version, /^\d+\.\d+\.\d+/);
-  assert.match(applied, new RegExp(`before your first change: npx @ericrisco/rsc@${version.replaceAll('.', '\\.')} commit-harness$`, 'm'));
+  assert.match(applied, new RegExp(`before any change: npx @irrever3nt/company-brain@${version.replaceAll('.', '\\.')} commit-harness$`, 'm'));
   mkdirSync(join(cwd, 'src'), { recursive: true });
   writeFileSync(join(cwd, 'src', 'a.js'), 'export const a = 1;\n');
-  assert.match(run(cwd, ['risk']).stdout, new RegExp(`^ {2}npx @ericrisco/rsc@${version.replaceAll('.', '\\.')} commit-harness$`, 'm'));
+  assert.match(run(cwd, ['risk']).stdout, new RegExp(`^ {2}npx @irrever3nt/company-brain@${version.replaceAll('.', '\\.')} commit-harness$`, 'm'));
 });
 
 test('commit-harness: an untouched .gitignore under core.autocrlf=true (CRLF on disk) is still rsc\'s install', () => {

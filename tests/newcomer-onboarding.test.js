@@ -63,7 +63,7 @@ test('F05 · outside a terminal, one human sentence comes before the machine lin
   const lines = out.stderr.trim().split('\n');
   assert.equal(lines.length, 2, out.stderr);
   assert.match(lines[0], /^rsc needs a few answers before it writes anything/);
-  assert.match(lines[0], /npx @ericrisco\/rsc onboard/);
+  assert.match(lines[0], /npx @irrever3nt\/company-brain onboard/);
   assert.ok(lines[1].startsWith('RSC_ONBOARDING_REQUIRED {'), 'the machine line is still a line of its own');
   const payload = JSON.parse(lines[1].slice('RSC_ONBOARDING_REQUIRED '.length));
   assert.equal(payload.code, 'RSC_ONBOARDING_REQUIRED');
@@ -159,7 +159,7 @@ test('F09 · an agent environment counts as an agent even at a terminal', () => 
 const PTY = join(ROOT, 'tests', 'helpers', 'pty-run.py');
 const hasPython = spawnSync('python3', ['-c', 'import pty'], { encoding: 'utf8' }).status === 0;
 const inPty = (cwd, extraEnv) => {
-  const clean = { ...env, PTY_ANSWER_AT: 'Accept this exact harness plan', ...extraEnv };
+  const clean = { ...env, LC_ALL: 'en_US.UTF-8', PTY_ANSWER_AT: 'Accept this exact harness plan', ...extraEnv };
   for (const name of ['CLAUDECODE', 'CODEX_SANDBOX', 'GEMINI_CLI', 'CURSOR_AGENT', 'RSC_AGENT']) if (!(name in extraEnv)) delete clean[name];
   const out = spawnSync('python3', [PTY, process.execPath, CLI, ...ARGS], { cwd, encoding: 'utf8', env: clean, timeout: 90000 });
   return out.stdout.replace(/\x1b\[[0-9;?]*[a-zA-Z]/g, '').replace(/\r/g, '');
@@ -206,7 +206,7 @@ test('F10 · after READY, three next steps: one short commit command, the assist
   const after = out.slice(out.indexOf('RSC_ONBOARDING_READY'));
   assert.match(after, /Next steps:/);
   const step = /^ {2}1\. .*$/m.exec(after)?.[0] || '';
-  assert.match(step, /1\. Commit the harness files on their own, before your first change: npx @ericrisco\/rsc@\d+\.\d+\.\d+\S* commit-harness$/);
+  assert.match(step, /1\. Commit the harness files on their own, before any change: npx @irrever3nt\/company-brain@\d+\.\d+\.\d+\S* commit-harness$/);
   assert.ok(step.length < 120, `a line a person can read: ${step.length} characters`);
   assert.doesNotMatch(after, /git add /);
   assert.match(after, /2\. Open Claude Code in this folder/);

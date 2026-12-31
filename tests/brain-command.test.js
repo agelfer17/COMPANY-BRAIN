@@ -341,7 +341,7 @@ test('a declaration dropped by an older rsc is noticed, and connecting puts it b
   delete m.knowledge;
   writeFileSync(join(root, '.rsc.json'), JSON.stringify(m));
   write(root, 'index.md', '# Cambiado mientras tanto\n');
-  assert.match((await execHook(root, env, 'request', 's')).systemMessage, /rsc@latest brain connect/);
+  assert.match((await execHook(root, env, 'request', 's')).systemMessage, /company-brain@latest brain connect/);
   const d = JSON.parse((await cli(root, ['doctor', '--target', 'claude', '--json'])).out);
   assert.equal(d.knowledge.store, 'lost');
   const r = await cli(root, ['brain', 'connect']);

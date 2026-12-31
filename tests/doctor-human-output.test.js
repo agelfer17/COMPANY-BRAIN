@@ -33,7 +33,7 @@ test('a healthy harness: the health line, no JSON, and where the full report is'
   assert.equal(out.status, 0, out.stderr);
   assert.match(out.stdout, /^Harness health: healthy$/m);
   assert.doesNotMatch(out.stdout, /^\s*[{}]\s*$|"healthy":/m, 'no raw JSON without --json');
-  assert.match(out.stdout, /npx @ericrisco\/rsc doctor --json/);
+  assert.match(out.stdout, /npx @irrever3nt\/company-brain doctor --json/);
   assert.equal(JSON.parse(run(cwd, ['doctor', '--json']).stdout).healthy, true, '--json is unchanged');
 });
 
@@ -47,7 +47,7 @@ test('a deleted skill: unhealthy, then one line naming it and the command that b
   // N06: pinned to the release this project declares, not whatever npm has today.
   const pinned = JSON.parse(readFileSync(join(cwd, '.rsc.json'), 'utf8')).catalogVersion;
   assert.match(pinned, /^\d+\.\d+\.\d+/);
-  assert.equal(lines[1], `  - skill ftd is missing → run \`npx @ericrisco/rsc@${pinned} sync\``);
+  assert.equal(lines[1], `  - skill ftd is missing → run \`npx @irrever3nt/company-brain@${pinned} sync\``);
   assert.doesNotMatch(out.stdout, /"healthy":/);
   // R3-N02: the budget said «35 installed» with ftd gone. It counts what is on disk against what is expected.
   const budget = /Skill descriptions: .*\((\d+) of (\d+) installed, always in context\)/.exec(out.stdout);
@@ -62,11 +62,11 @@ test('every reason healthy can be false has a cause line with a command', () => 
   const report = {
     healthy: false,
     hookWired: false,
-    missing: [{ id: 'ftd', path: 'a', action: 'Run `npx @ericrisco/rsc sync` to restore this managed skill.' },
-      { id: 'ftd', path: 'b', action: 'Run `npx @ericrisco/rsc sync` to restore this managed skill.' }],
-    missingAgents: [{ id: 'developer', action: 'Run `npx @ericrisco/rsc sync` to restore this managed agent.' }],
-    missingCommands: [{ id: 'learn', action: 'Run `npx @ericrisco/rsc sync` to restore this managed command.' }],
-    opencodePluginsOutdated: [{ path: '.opencode/plugins/rsc-update.js', action: 'Run `npx @ericrisco/rsc@latest sync` to rewrite it.' }],
+    missing: [{ id: 'ftd', path: 'a', action: 'Run `npx @irrever3nt/company-brain sync` to restore this managed skill.' },
+      { id: 'ftd', path: 'b', action: 'Run `npx @irrever3nt/company-brain sync` to restore this managed skill.' }],
+    missingAgents: [{ id: 'developer', action: 'Run `npx @irrever3nt/company-brain sync` to restore this managed agent.' }],
+    missingCommands: [{ id: 'learn', action: 'Run `npx @irrever3nt/company-brain sync` to restore this managed command.' }],
+    opencodePluginsOutdated: [{ path: '.opencode/plugins/rsc-update.js', action: 'Run `npx @irrever3nt/company-brain@latest sync` to rewrite it.' }],
     invalidAgentTools: [{ id: 'reviewer', action: 'Claude requires native tool names. Run `rsc sync`; if edited, …' }],
   };
   const causes = doctorCauses(report);
@@ -78,14 +78,14 @@ test('every reason healthy can be false has a cause line with a command', () => 
     'OpenCode cannot load .opencode/plugins/rsc-update.js',
     'agent reviewer lists tools Claude Code does not know',
   ]);
-  for (const c of causes) assert.match(c.fix, /^npx @ericrisco\/rsc(@latest)? (sync|repair)$/, c.fix);
+  for (const c of causes) assert.match(c.fix, /^npx @irrever3nt\/company-brain(@latest)? (sync|repair)$/, c.fix);
   const pinned = doctorCauses(report, { catalogVersion: '4.2.8' });
-  assert.equal(pinned[1].fix, 'npx @ericrisco/rsc@4.2.8 sync');
-  assert.equal(pinned[4].fix, 'npx @ericrisco/rsc@latest sync', 'an explicit @latest is kept');
-  assert.equal(doctorCauses(report, { catalogVersion: '1.0; rm -rf ~' })[1].fix, 'npx @ericrisco/rsc sync', 'a version that is not a version is not printed');
+  assert.equal(pinned[1].fix, 'npx @irrever3nt/company-brain@4.2.8 sync');
+  assert.equal(pinned[4].fix, 'npx @irrever3nt/company-brain@latest sync', 'an explicit @latest is kept');
+  assert.equal(doctorCauses(report, { catalogVersion: '1.0; rm -rf ~' })[1].fix, 'npx @irrever3nt/company-brain sync', 'a version that is not a version is not printed');
   assert.deepEqual(doctorNotes({ optOutActions: { emoji: 'rsc emoji off', 'ftd-nudge': 'Create .rsc/.no-ftd-nudge' } }), [
-    'The team turned off emoji in .rsc.json and it is still on here: run `npx @ericrisco/rsc emoji off`.',
-    // Review round 2: it printed «run `npx @ericrisco/Create .rsc/.no-ftd-nudge`».
+    'The team turned off emoji in .rsc.json and it is still on here: run `npx @irrever3nt/company-brain emoji off`.',
+    // Review round 2: it printed «run `npx @irrever3nt/company-brain Create .rsc/.no-ftd-nudge`».
     'The team turned off ftd-nudge in .rsc.json and it is still on here: create the file `.rsc/.no-ftd-nudge`.',
   ]);
 });

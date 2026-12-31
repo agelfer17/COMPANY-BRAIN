@@ -7,7 +7,7 @@ import { browserLogin, connect, disconnect, tokenLogin } from './brain-connect.j
 import { isInteractive, say, select } from './ui.js';
 
 export const BRAIN_HELP = [
-  'Use: npx @ericrisco/rsc brain <orden>',
+  'Use: npx @irrever3nt/company-brain brain <orden>',
   '  connect [url] [--brain <nombre>]   el wiki (02-DOCS/wiki/) pasa a vivir en un RSC Brain; los ficheros quedan como copia de trabajo',
   '                                     --keep-git: git los sigue guardando también',
   '                                     --move: cambia a otro servidor una copia que ya estaba conectada',

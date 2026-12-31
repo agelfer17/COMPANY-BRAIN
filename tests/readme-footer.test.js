@@ -4,20 +4,21 @@ import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// The README closes with a plain italic "Made in Andorra" line under the License section:
-// no emoji, no link, one blank line between them.
+// The README closes with who maintains Company Brain, the credit to the original project, and the
+// license. The MIT license requires the original copyright notice to stay in every copy.
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const README = readFileSync(join(ROOT, 'README.md'), 'utf8');
 const lines = README.replace(/\n+$/, '').split('\n');
 
-test('the README ends with the Made in Andorra footer after the License section', () => {
+test('the README ends with the License section', () => {
   const n = lines.length;
-  assert.equal(lines[n - 1], '*Made in Andorra*');
-  assert.equal(lines[n - 2], '');
-  assert.equal(lines[n - 3], 'MIT. See [LICENSE](LICENSE).');
-  assert.equal(lines[n - 5], '## License');
+  assert.equal(lines[n - 1], 'MIT. See [LICENSE](LICENSE).');
+  assert.equal(lines[n - 3], '## License');
 });
 
-test('Andorra is mentioned exactly once in the README', () => {
-  assert.equal(README.match(/Andorra/g)?.length ?? 0, 1);
+test('the credits name IRREVER3NT and the original author, and LICENSE keeps the original notice', () => {
+  const credits = README.split('## Credits')[1] ?? '';
+  assert.match(credits, /IRREVER3NT/);
+  assert.match(credits, /rsc-harness[\s\S]*Eric Risco[\s\S]*MIT/);
+  assert.match(readFileSync(join(ROOT, 'LICENSE'), 'utf8'), /Copyright \(c\) 2026 Eric Risco/);
 });

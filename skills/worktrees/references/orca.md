@@ -30,7 +30,7 @@ $rscVersion = $manifest.catalogVersion
 if ($rscVersion -notmatch '^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$') {
   throw 'Set an exact catalogVersion in .rsc.json before running setup.'
 }
-npx -y "@ericrisco/rsc@$rscVersion" sync
+npx -y "@irrever3nt/company-brain@$rscVersion" sync
 if ($LASTEXITCODE -ne 0) { throw 'Harness setup failed; do not start the agent yet.' }
 ```
 

@@ -167,7 +167,7 @@ test('every refuter is told the findings shape, and the verifier ships with its 
 
 test('the review skill runs consolidate before the filters, and only CONFIRMED evidence blocks', () => {
   const skill = readFileSync(join(REPO, 'skills', 'review', 'SKILL.md'), 'utf8');
-  const consolidateAt = skill.indexOf('rsc review consolidate');
+  const consolidateAt = skill.indexOf('company-brain review consolidate');
   const filtersAt = skill.indexOf('A finding blocks only if it survives all three filters');
   assert.ok(consolidateAt > 0 && consolidateAt < filtersAt, 'consolidation must come before the blocking filters');
   assert.match(skill, /`finding-verifier`[^]*\*\*CONFIRMED\*\*/);

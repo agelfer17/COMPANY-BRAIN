@@ -24,14 +24,6 @@
     try { navigator.clipboard.writeText(b.dataset.copy).then(ok, sel); } catch { sel(); }
   }));
 
-  /* ================= live star count ================= */
-  (() => {
-    const el = document.getElementById('starN'); if (!el) return;
-    fetch('https://api.github.com/repos/ericrisco/rsc-harness').then((r) => (r.ok ? r.json() : null)).then((j) => {
-      if (j && typeof j.stargazers_count === 'number') { el.textContent = j.stargazers_count.toLocaleString(tr('en-US', 'es-ES')); el.hidden = false; }
-    }).catch(() => {});
-  })();
-
   /* ================= cursor + magnetic ================= */
   let px = innerWidth / 2, py = innerHeight / 2, nx = 0, ny = 0;
   addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; nx = (px / innerWidth) * 2 - 1; ny = (py / innerHeight) * 2 - 1; });
@@ -130,15 +122,15 @@
                   + w[4] * (1.0 - step(0.5, abs(ln - 1.0)))
                   + w[5] * step(aR.w, 0.026)
                   + w[6] * 0.9;
-        vec3 grey = vec3(0.56, 0.6, 0.66);
-        vec3 green = vec3(0.24, 0.88, 0.53);
-        vec3 amber = vec3(0.95, 0.75, 0.38);
+        vec3 grey = vec3(0.62, 0.59, 0.57);
+        vec3 green = vec3(0.97, 0.55, 0.26);
+        vec3 amber = vec3(1.0, 0.82, 0.68);
         vCol = mix(grey, green, clamp(lit, 0.0, 1.0));
         float am = w[4] * step(1.5, ln);
         vCol = mix(vCol, amber, am);
         lit = max(lit, am);
         float core = w[2] * (1.0 - step(3.5, mod(id, 10.0)));
-        vCol = mix(vCol, vec3(0.93, 0.96, 0.99), core);
+        vCol = mix(vCol, vec3(0.98, 0.97, 0.95), core);
         lit = max(lit, core * 0.85);
         vA = (0.42 + 0.58 * clamp(lit, 0.0, 1.0)) * near * (1.0 - 0.55 * w[1]);
       }`;
@@ -242,8 +234,8 @@
     [tr('  ◐ deferred  ', '  ◐ pospuesto  '), 't-amb', p.def, 't-dim'],
     [tr('  ✕ excluded  ', '  ✕ excluido  '), 't-ros', p.exc, 't-dim'],
     [tr('? Accept this exact plan? ', '? ¿Aceptas este plan exacto? '), 't-dim', tr('› yes', '› sí'), 't-acc'],
-    ['', '', tr(`installed ${p.n} of 272`, `instaladas ${p.n} de 272`), 't-acc'],
-    ['', '', tr(`the other ${272 - p.n} stay out of your context`, `las otras ${272 - p.n} no ocupan tu contexto`), 't-dim'],
+    ['', '', tr(`installed ${p.n} of 273`, `instaladas ${p.n} de 273`), 't-acc'],
+    ['', '', tr(`the other ${273 - p.n} stay out of your context`, `las otras ${273 - p.n} no ocupan tu contexto`), 't-dim'],
   ]; };
   const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
   async function typePlan(fast) {
@@ -333,17 +325,17 @@
   (() => {
     const cv = $('#brain'); if (!cv) return; const c2 = cv.getContext('2d');
     const CL = [
-      { name: 'harness', col: '#3ddc84', pages: ['user-profile.md', 'decisions.md', 'index.md', 'log.md', 'gaps.md'] },
-      { name: 'sdd', col: '#6fe3a6', pages: ['constitution.md', 'specs/permissions.md', 'plans/permissions.md', 'specs/billing.md', 'verifications/billing.md'] },
-      { name: 'ftd', col: '#9be7c0', pages: ['ftd/csv-export.md', 'ftd/login-speed.md', 'ftd/rename-users.md'] },
-      { name: 'stack', col: '#98a1ad', pages: ['stack/postgres.md', 'stack/nextjs.md', 'stack/deploy.md'] },
-      { name: 'tools', col: '#f0c060', pages: ['tools/holded.md', 'tools/hubspot.md', 'tools/stripe.md'] },
-      { name: 'product', col: '#c9d1db', pages: ['product/pricing.md', 'product/roadmap.md', 'product/users.md'] },
-      { name: 'raw', col: '#5b6470', pages: ['raw/meeting-10-09.md', 'raw/interview-ana.md', 'raw/invoice-batch.md'] },
+      { name: 'harness', col: '#F78C43', pages: ['user-profile.md', 'decisions.md', 'index.md', 'log.md', 'gaps.md'] },
+      { name: 'sdd', col: '#FFB37A', pages: ['constitution.md', 'specs/permissions.md', 'plans/permissions.md', 'specs/billing.md', 'verifications/billing.md'] },
+      { name: 'ftd', col: '#FFD2AE', pages: ['ftd/csv-export.md', 'ftd/login-speed.md', 'ftd/rename-users.md'] },
+      { name: 'stack', col: '#A8A09B', pages: ['stack/postgres.md', 'stack/nextjs.md', 'stack/deploy.md'] },
+      { name: 'tools', col: '#FFEBDA', pages: ['tools/holded.md', 'tools/hubspot.md', 'tools/stripe.md'] },
+      { name: 'product', col: '#FAF7F2', pages: ['product/pricing.md', 'product/roadmap.md', 'product/users.md'] },
+      { name: 'raw', col: '#6B6570', pages: ['raw/meeting-10-09.md', 'raw/interview-ana.md', 'raw/invoice-batch.md'] },
     ];
     const nodes = [], links = [];
     const R = Math.random, g = () => { let u = 0, v = 0; while (!u) u = R(); while (!v) v = R(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
-    const hub = { x: 0, y: 0, z: 0, r: 7, label: 'index.md', col: '#3ddc84', hub: true, c: -1 }; nodes.push(hub);
+    const hub = { x: 0, y: 0, z: 0, r: 7, label: 'index.md', col: '#F78C43', hub: true, c: -1 }; nodes.push(hub);
     const centers = CL.map((cl, i) => { const t = (i / CL.length) * Math.PI * 2, p = Math.acos(2 * ((i + 0.5) / CL.length) - 1); return [Math.sin(p) * Math.cos(t) * 1.05, Math.cos(p) * 0.9, Math.sin(p) * Math.sin(t) * 1.05]; });
     const add = (n) => { nodes.push(n); return n; };
     const link = (a, b) => { links.push([a, b, R()]); a.deg = (a.deg || 0) + 1; b.deg = (b.deg || 0) + 1; };
@@ -409,9 +401,9 @@
       for (const [a, b, ph] of links) {
         const A = P.get(a), B = P.get(b); const depth = (A[2] + B[2]) / 2;
         const alpha = 0.06 + 0.22 * clamp((depth + 1.4) / 2.8, 0, 1);
-        c2.strokeStyle = `rgba(61,220,132,${alpha.toFixed(3)})`;
+        c2.strokeStyle = `rgba(247,140,67,${alpha.toFixed(3)})`;
         c2.beginPath(); c2.moveTo(A[0], A[1]); c2.lineTo(B[0], B[1]); c2.stroke();
-        if (!reduce && (a.hub || b.hub)) { const t = (now / 2400 + ph) % 1; c2.fillStyle = 'rgba(61,220,132,0.75)'; c2.fillRect(A[0] + (B[0] - A[0]) * t - 1, A[1] + (B[1] - A[1]) * t - 1, 2, 2); }
+        if (!reduce && (a.hub || b.hub)) { const t = (now / 2400 + ph) % 1; c2.fillStyle = 'rgba(247,140,67,0.75)'; c2.fillRect(A[0] + (B[0] - A[0]) * t - 1, A[1] + (B[1] - A[1]) * t - 1, 2, 2); }
       }
       // nodes, back to front
       const order = nodes.slice().sort((a, b) => P.get(a)[2] - P.get(b)[2]);
@@ -423,7 +415,7 @@
         const a = 0.35 + 0.65 * clamp((z + 1.4) / 2.8, 0, 1);
         if (n.hub || fresh) { const gr = c2.createRadialGradient(x, y, 0, x, y, r * 4); gr.addColorStop(0, n.col + '55'); gr.addColorStop(1, n.col + '00'); c2.fillStyle = gr; c2.beginPath(); c2.arc(x, y, r * 4, 0, 6.283); c2.fill(); }
         c2.globalAlpha = a; c2.fillStyle = n.col; c2.beginPath(); c2.arc(x, y, Math.max(0.8, r), 0, 6.283); c2.fill(); c2.globalAlpha = 1;
-        if (n.ring && now - n.ring < 2600) { const q = (now - n.ring) / 2600; c2.strokeStyle = `rgba(61,220,132,${(1 - q).toFixed(2)})`; c2.lineWidth = 1.5; c2.beginPath(); c2.arc(x, y, r + 6 + q * 22, 0, 6.283); c2.stroke(); c2.lineWidth = 1; }
+        if (n.ring && now - n.ring < 2600) { const q = (now - n.ring) / 2600; c2.strokeStyle = `rgba(247,140,67,${(1 - q).toFixed(2)})`; c2.lineWidth = 1.5; c2.beginPath(); c2.arc(x, y, r + 6 + q * 22, 0, 6.283); c2.stroke(); c2.lineWidth = 1; }
         if (mx >= 0) { const dd = Math.hypot(mx - x, my - y); if (dd < best) { best = dd; hover = { n, x, y }; } }
         if (n.hub && k > 0.85) { c2.font = '11px ui-monospace, SF Mono, Menlo, monospace'; c2.fillStyle = 'rgba(240,244,248,' + (a * 0.9).toFixed(2) + ')'; c2.fillText(n.label, x + r + 6, y + 4); }
       }
@@ -431,7 +423,7 @@
       for (let i = flying.length - 1; i >= 0; i--) {
         const f = flying[i]; f.t += 0.012; const e = 1 - Math.pow(1 - Math.min(1, f.t), 3);
         const p = { x: f.x + (f.target.x - f.x) * e, y: f.y + (f.target.y - f.y) * e, z: f.z + (f.target.z - f.z) * e };
-        const [x, y] = proj(p); c2.fillStyle = '#f0c060'; c2.fillRect(x - 3, y - 4, 6, 8); c2.strokeStyle = 'rgba(240,192,96,0.35)'; c2.beginPath(); const [x0, y0] = proj({ x: f.x, y: f.y, z: f.z }); c2.moveTo(x0, y0); c2.lineTo(x, y); c2.stroke();
+        const [x, y] = proj(p); c2.fillStyle = '#FFEBDA'; c2.fillRect(x - 3, y - 4, 6, 8); c2.strokeStyle = 'rgba(255,235,218,0.35)'; c2.beginPath(); const [x0, y0] = proj({ x: f.x, y: f.y, z: f.z }); c2.moveTo(x0, y0); c2.lineTo(x, y); c2.stroke();
         if (f.t >= 1) { arrive(f); flying.splice(i, 1); }
       }
       const tip = $('#bTip');
@@ -456,7 +448,7 @@
     const REF = [['npm test', tr('128 passed', '128 pasan'), 'ok'], [tr('task 3 done?', '¿tarea 3 hecha?'), tr('proof attached', 'con prueba'), 'ok'], [tr('lane', 'carril'), tr('FTD · one document', 'FTD · un documento'), 'ok'], [tr('reply', 'respuesta'), tr('in your language', 'en tu idioma'), 'ok'], [tr('push to main?', '¿push a main?'), tr('asks you first', 'te pregunta antes'), 'amb']];
     async function run() {
       const mem = $('#plMem'), hands = $('#plHands'), trade = $('#plTrade'), ref = $('#plRef');
-      trade.innerHTML = '<div class="pl-chips">' + TRADE.map((t) => `<span class="pl-chip" data-t="${t}">${t}</span>`).join('') + '</div><div class="pl-line" style="margin-top:12px"><span class="k">' + tr('installed', 'instaladas') + '</span><b id="plN">0</b><span class="k">' + tr('of 272', 'de 272') + '</span></div><div class="pl-meter"><i id="plM"></i></div>';
+      trade.innerHTML = '<div class="pl-chips">' + TRADE.map((t) => `<span class="pl-chip" data-t="${t}">${t}</span>`).join('') + '</div><div class="pl-line" style="margin-top:12px"><span class="k">' + tr('installed', 'instaladas') + '</span><b id="plN">0</b><span class="k">' + tr('of 273', 'de 273') + '</span></div><div class="pl-meter"><i id="plM"></i></div>';
       let k = 0;
       for (;;) {
         const m = MEM[k % MEM.length]; line(mem, `<span class="ok">+</span><span>wiki/${m[0]}</span><span class="k">${m[1]}</span>`, 4);
@@ -465,7 +457,7 @@
         await wait(700);
         const chips = $$('.pl-chip', trade); const on = k % 2 === 0;
         chips.forEach((c, i) => setTimeout(() => c.classList.toggle('on', on && PICK.has(c.dataset.t)), reduce ? 0 : i * 70));
-        $('#plN').textContent = on ? PICK.size : 0; $('#plM').style.width = on ? (PICK.size / 272 * 100 * 12) + '%' : '0%';
+        $('#plN').textContent = on ? PICK.size : 0; $('#plM').style.width = on ? (PICK.size / 273 * 100 * 12) + '%' : '0%';
         await wait(700);
         const r = REF[k % REF.length]; line(ref, `<span class="${r[2]}">${r[2] === 'ok' ? '✓' : '?'}</span><span>${r[0]}</span><span class="k">${r[1]}</span>`, 4);
         await wait(1400); k++;
@@ -620,7 +612,7 @@
   ScrollTrigger.create({ trigger: '#wall', start: 'top 82%', once: true, onEnter: () => {
     const order = cells.map((c, i) => i).sort(() => Math.random() - 0.5);
     order.forEach((i, k) => setTimeout(() => { cells[i].classList.add('flash'); setTimeout(() => cells[i].classList.remove('flash'), 420); }, k * 5));
-    const el = $('#wallN'); const o = { v: 272 }; el.textContent = '272';
+    const el = $('#wallN'); const o = { v: 273 }; el.textContent = '273';
     gsap.to(o, { v: 7, duration: 2.4, delay: 0.5, ease: 'power3.inOut', onUpdate() { el.textContent = Math.round(o.v); } });
   } });
   // final
